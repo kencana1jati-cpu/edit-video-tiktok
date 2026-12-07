@@ -13,12 +13,13 @@ export type CardProps = {
   exit: number;         // frame the card is fully gone
   seed: string;         // seeds the random rotation / float phase
   z?: number;
+  crop?: { zoom: number; x: number; y: number }; // zoom into the photo around focal point (x,y in %)
 };
 
 const POP = 0.3;   // s
 const OUT = 0.25;  // s
 
-export const Card: React.FC<CardProps> = ({ src, x, y, w, h, badge, enter, exit, seed, z = 1 }) => {
+export const Card: React.FC<CardProps> = ({ src, x, y, w, h, badge, enter, exit, seed, z = 1, crop = { zoom: 1, x: 50, y: 50 } }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (frame < enter || frame >= exit) return null;
@@ -52,7 +53,8 @@ export const Card: React.FC<CardProps> = ({ src, x, y, w, h, badge, enter, exit,
         border: `3px solid ${C.white}`, boxSizing: "border-box",
         boxShadow: "0 18px 40px rgba(0,0,0,0.35), 0 4px 12px rgba(0,0,0,0.25)", background: "#222",
       }}>
-        <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+        <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block",
+          objectPosition: `${crop.x}% ${crop.y}%`, transform: `scale(${crop.zoom})`, transformOrigin: `${crop.x}% ${crop.y}%` }} />
       </div>
       {badge !== undefined && (
         <div style={{
