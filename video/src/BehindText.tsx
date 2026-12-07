@@ -11,7 +11,7 @@ export const BehindText: React.FC<{ lines: string[]; start: number; end: number;
   const out = interpolate(frame, [end - 8, end], [0, 1], { extrapolateLeft: "clamp" });
   const drift = (frame - start) * 0.25; // slow push
   const longest = Math.max(...lines.map((l) => l.length));
-  const size = Math.min(260, 1000 / (longest * 0.72));
+  const size = Math.min(260, 980 / (longest * 0.8));
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top: y, display: "flex", flexDirection: "column", alignItems: "center",
       transform: `translateY(${(1 - inn) * 60 - drift}px) scale(${0.92 + 0.08 * inn})`, opacity: inn * (1 - out) }}>

@@ -1,0 +1,712 @@
+[
+ {
+  "start": 0.0,
+  "end": 1.9,
+  "style": "hook",
+  "words": [
+   {
+    "t": "5",
+    "s": 0.0
+   },
+   {
+    "t": "pantai",
+    "s": 0.72
+   },
+   {
+    "t": "yang",
+    "s": 1.34
+   },
+   {
+    "t": "korang",
+    "s": 1.52
+   }
+  ],
+  "big": "5 PANTAI",
+  "bigAt": 0.0
+ },
+ {
+  "start": 1.9,
+  "end": 2.68,
+  "style": "hook",
+  "words": [
+   {
+    "t": "kena",
+    "s": 1.9
+   },
+   {
+    "t": "singgah",
+    "s": 2.2
+   }
+  ],
+  "big": "KENA SINGGAH",
+  "bigAt": 1.9
+ },
+ {
+  "start": 2.68,
+  "end": 4.52,
+  "style": "hook",
+  "words": [
+   {
+    "t": "kalau",
+    "s": 2.68
+   },
+   {
+    "t": "korang",
+    "s": 2.9
+   },
+   {
+    "t": "datang",
+    "s": 3.16
+   },
+   {
+    "t": "ke",
+    "s": 3.48
+   },
+   {
+    "t": "Terengganu",
+    "s": 3.66
+   }
+  ],
+  "big": "TERENGGANU",
+  "bigAt": 3.66
+ },
+ {
+  "start": 4.52,
+  "end": 5.84,
+  "style": "num",
+  "words": [
+   {
+    "t": "Pantai",
+    "s": 4.52
+   },
+   {
+    "t": "yang",
+    "s": 4.7
+   },
+   {
+    "t": "pertama",
+    "s": 4.82
+   }
+  ],
+  "big": "PERTAMA",
+  "bigAt": 4.82
+ },
+ {
+  "start": 5.84,
+  "end": 7.68,
+  "style": "name",
+  "words": [
+   {
+    "t": "Pantai",
+    "s": 5.84
+   },
+   {
+    "t": "Bukit",
+    "s": 6.14
+   },
+   {
+    "t": "Keluang",
+    "s": 6.36
+   },
+   {
+    "t": "Besut",
+    "s": 6.92
+   }
+  ],
+  "big": "BUKIT KELUANG",
+  "bigAt": 6.14
+ },
+ {
+  "start": 7.68,
+  "end": 9.7,
+  "style": "key",
+  "words": [
+   {
+    "t": "Pantai",
+    "s": 7.68
+   },
+   {
+    "t": "dia",
+    "s": 7.92
+   },
+   {
+    "t": "tinggi",
+    "s": 8.08
+   }
+  ],
+  "big": "TINGGI",
+  "bigAt": 8.08
+ },
+ {
+  "start": 9.7,
+  "end": 11.94,
+  "style": "key",
+  "words": [
+   {
+    "t": "ada",
+    "s": 9.7
+   },
+   {
+    "t": "tebing",
+    "s": 9.96
+   },
+   {
+    "t": "bukit",
+    "s": 10.62
+   },
+   {
+    "t": "tinggi",
+    "s": 10.94
+   }
+  ],
+  "big": "TEBING BUKIT",
+  "bigAt": 9.96
+ },
+ {
+  "start": 11.94,
+  "end": 13.26,
+  "style": "num",
+  "words": [
+   {
+    "t": "Pantai",
+    "s": 11.94
+   },
+   {
+    "t": "yang",
+    "s": 12.28
+   },
+   {
+    "t": "kedua",
+    "s": 12.52
+   }
+  ],
+  "big": "KEDUA",
+  "bigAt": 12.52
+ },
+ {
+  "start": 13.26,
+  "end": 14.78,
+  "style": "name",
+  "words": [
+   {
+    "t": "Pantai",
+    "s": 13.26
+   },
+   {
+    "t": "Penarik",
+    "s": 13.64
+   },
+   {
+    "t": "Setiu",
+    "s": 14.36
+   }
+  ],
+  "big": "PENARIK",
+  "bigAt": 13.64
+ },
+ {
+  "start": 14.78,
+  "end": 16.14,
+  "style": "key",
+  "words": [
+   {
+    "t": "Pantai",
+    "s": 14.78
+   },
+   {
+    "t": "Panjang",
+    "s": 15.18
+   }
+  ],
+  "big": "PANJANG",
+  "bigAt": 15.18
+ },
+ {
+  "start": 16.14,
+  "end": 17.86,
+  "style": "key",
+  "words": [
+   {
+    "t": "sepanjang",
+    "s": 16.14
+   },
+   {
+    "t": "pantai",
+    "s": 16.38
+   },
+   {
+    "t": "tu",
+    "s": 16.78
+   },
+   {
+    "t": "ada",
+    "s": 16.9
+   },
+   {
+    "t": "banyak",
+    "s": 17.06
+   }
+  ],
+  "big": null,
+  "bigAt": null
+ },
+ {
+  "start": 17.86,
+  "end": 19.44,
+  "style": "key",
+  "words": [
+   {
+    "t": "kedai",
+    "s": 17.86
+   },
+   {
+    "t": "celup",
+    "s": 18.38
+   },
+   {
+    "t": "tepung",
+    "s": 18.64
+   }
+  ],
+  "big": "CELUP TEPUNG",
+  "bigAt": 18.38
+ },
+ {
+  "start": 19.44,
+  "end": 20.7,
+  "style": "num",
+  "words": [
+   {
+    "t": "Pantai",
+    "s": 19.44
+   },
+   {
+    "t": "yang",
+    "s": 19.86
+   },
+   {
+    "t": "ketiga",
+    "s": 20.06
+   },
+   {
+    "t": "ialah",
+    "s": 20.4
+   }
+  ],
+  "big": "KETIGA",
+  "bigAt": 20.06
+ },
+ {
+  "start": 20.7,
+  "end": 21.92,
+  "style": "name",
+  "words": [
+   {
+    "t": "Pantai",
+    "s": 20.7
+   },
+   {
+    "t": "Tok",
+    "s": 21.34
+   },
+   {
+    "t": "Jembal",
+    "s": 21.5
+   }
+  ],
+  "big": "TOK JEMBAL",
+  "bigAt": 21.34
+ },
+ {
+  "start": 21.92,
+  "end": 23.98,
+  "style": "key",
+  "words": [
+   {
+    "t": "yang",
+    "s": 21.92
+   },
+   {
+    "t": "terletak",
+    "s": 22.26
+   },
+   {
+    "t": "di",
+    "s": 22.74
+   },
+   {
+    "t": "Kuala",
+    "s": 22.94
+   },
+   {
+    "t": "Nerus",
+    "s": 23.14
+   }
+  ],
+  "big": "KUALA NERUS",
+  "bigAt": 22.94
+ },
+ {
+  "start": 23.98,
+  "end": 25.96,
+  "style": "key",
+  "words": [
+   {
+    "t": "Pantai",
+    "s": 23.98
+   },
+   {
+    "t": "ni",
+    "s": 24.3
+   },
+   {
+    "t": "sedikit",
+    "s": 24.84
+   },
+   {
+    "t": "batu",
+    "s": 25.26
+   },
+   {
+    "t": "-batu",
+    "s": 25.52
+   }
+  ],
+  "big": "BATU-BATU",
+  "bigAt": 25.26
+ },
+ {
+  "start": 25.96,
+  "end": 27.28,
+  "style": "key",
+  "words": [
+   {
+    "t": "dan",
+    "s": 25.96
+   },
+   {
+    "t": "banyak",
+    "s": 26.46
+   },
+   {
+    "t": "juga",
+    "s": 26.98
+   }
+  ],
+  "big": null,
+  "bigAt": null
+ },
+ {
+  "start": 27.28,
+  "end": 28.8,
+  "style": "key",
+  "words": [
+   {
+    "t": "kedai",
+    "s": 27.28
+   },
+   {
+    "t": "yang",
+    "s": 27.68
+   },
+   {
+    "t": "menarik",
+    "s": 27.92
+   },
+   {
+    "t": "di",
+    "s": 28.28
+   },
+   {
+    "t": "sekitar",
+    "s": 28.42
+   }
+  ],
+  "big": "MENARIK",
+  "bigAt": 27.92
+ },
+ {
+  "start": 28.8,
+  "end": 30.6,
+  "style": "num",
+  "words": [
+   {
+    "t": "Pantai",
+    "s": 28.8
+   },
+   {
+    "t": "yang",
+    "s": 29.9
+   },
+   {
+    "t": "keempat",
+    "s": 30.04
+   },
+   {
+    "t": "ialah",
+    "s": 30.32
+   }
+  ],
+  "big": "KEEMPAT",
+  "bigAt": 30.04
+ },
+ {
+  "start": 30.6,
+  "end": 31.94,
+  "style": "name",
+  "words": [
+   {
+    "t": "Pantai",
+    "s": 30.6
+   },
+   {
+    "t": "Batu",
+    "s": 30.98
+   },
+   {
+    "t": "Burok",
+    "s": 31.34
+   }
+  ],
+  "big": "BATU BUROK",
+  "bigAt": 30.98
+ },
+ {
+  "start": 31.94,
+  "end": 33.72,
+  "style": "key",
+  "words": [
+   {
+    "t": "di",
+    "s": 31.94
+   },
+   {
+    "t": "Kuala",
+    "s": 32.58
+   },
+   {
+    "t": "Terengganu",
+    "s": 32.86
+   }
+  ],
+  "big": "KUALA TERENGGANU",
+  "bigAt": 32.58
+ },
+ {
+  "start": 33.72,
+  "end": 34.84,
+  "style": "key",
+  "words": [
+   {
+    "t": "Pantai",
+    "s": 33.72
+   },
+   {
+    "t": "ni",
+    "s": 34.02
+   },
+   {
+    "t": "terletak",
+    "s": 34.24
+   },
+   {
+    "t": "di",
+    "s": 34.68
+   }
+  ],
+  "big": null,
+  "bigAt": null
+ },
+ {
+  "start": 34.84,
+  "end": 36.2,
+  "style": "key",
+  "words": [
+   {
+    "t": "Bandar",
+    "s": 34.84
+   },
+   {
+    "t": "Kota",
+    "s": 35.16
+   },
+   {
+    "t": "Nganu",
+    "s": 35.36
+   }
+  ],
+  "big": "KOTA NGANU",
+  "bigAt": 35.16
+ },
+ {
+  "start": 36.2,
+  "end": 37.02,
+  "style": "num",
+  "words": [
+   {
+    "t": "Dan",
+    "s": 36.2
+   },
+   {
+    "t": "pantai",
+    "s": 36.28
+   },
+   {
+    "t": "yang",
+    "s": 36.56
+   },
+   {
+    "t": "terakhir",
+    "s": 36.7
+   }
+  ],
+  "big": "TERAKHIR",
+  "bigAt": 36.7
+ },
+ {
+  "start": 37.02,
+  "end": 37.78,
+  "style": "num",
+  "words": [
+   {
+    "t": "yang",
+    "s": 37.02
+   },
+   {
+    "t": "kelima",
+    "s": 37.14
+   },
+   {
+    "t": "ialah",
+    "s": 37.48
+   }
+  ],
+  "big": "KELIMA",
+  "bigAt": 37.14
+ },
+ {
+  "start": 37.78,
+  "end": 38.94,
+  "style": "name",
+  "words": [
+   {
+    "t": "Pantai",
+    "s": 37.78
+   },
+   {
+    "t": "Kemasik",
+    "s": 38.18
+   }
+  ],
+  "big": "KEMASIK",
+  "bigAt": 38.18
+ },
+ {
+  "start": 38.94,
+  "end": 40.84,
+  "style": "key",
+  "words": [
+   {
+    "t": "yang",
+    "s": 38.94
+   },
+   {
+    "t": "terletak",
+    "s": 39.22
+   },
+   {
+    "t": "di",
+    "s": 39.62
+   },
+   {
+    "t": "Kemaman",
+    "s": 39.86
+   }
+  ],
+  "big": "KEMAMAN",
+  "bigAt": 39.86
+ },
+ {
+  "start": 41.0,
+  "end": 42.74,
+  "style": "out",
+  "words": [
+   {
+    "t": "So",
+    "s": 41.0
+   },
+   {
+    "t": "5",
+    "s": 41.18
+   },
+   {
+    "t": "pantai",
+    "s": 41.28
+   },
+   {
+    "t": "ni",
+    "s": 41.6
+   },
+   {
+    "t": "korang",
+    "s": 41.76
+   },
+   {
+    "t": "wajib",
+    "s": 42.0
+   },
+   {
+    "t": "singgah",
+    "s": 42.28
+   }
+  ],
+  "big": null,
+  "bigAt": null
+ },
+ {
+  "start": 42.74,
+  "end": 44.32,
+  "style": "out",
+  "words": [
+   {
+    "t": "kalau",
+    "s": 42.74
+   },
+   {
+    "t": "datang",
+    "s": 42.94
+   },
+   {
+    "t": "ke",
+    "s": 43.22
+   },
+   {
+    "t": "Terengganu",
+    "s": 43.34
+   }
+  ],
+  "big": "TERENGGANU",
+  "bigAt": 43.34
+ },
+ {
+  "start": 44.32,
+  "end": 45.44,
+  "style": "out",
+  "words": [
+   {
+    "t": "Sif",
+    "s": 44.32
+   },
+   {
+    "t": "video",
+    "s": 44.46
+   },
+   {
+    "t": "ni",
+    "s": 44.68
+   }
+  ],
+  "big": "SIF VIDEO NI",
+  "bigAt": 44.32
+ }
+]
