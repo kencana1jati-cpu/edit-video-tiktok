@@ -5,3 +5,6 @@ output/
 *.mov
 video/public/footage*.mp4
 gambar/
+video/public/gambar/
+video/public/footage.mp4
+video/out/

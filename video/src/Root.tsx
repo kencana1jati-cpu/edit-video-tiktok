@@ -1,0 +1,9 @@
+import React from "react";
+import { Composition } from "remotion";
+import { CardTest } from "./CardTest";
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    <Composition id="CardTest" component={CardTest} durationInFrames={75} fps={30} width={1080} height={1920} />
+  </>
+);
