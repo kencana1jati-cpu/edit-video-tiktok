@@ -6,6 +6,7 @@ import { BehindText } from "./BehindText";
 import { Subtitles } from "./Subtitles";
 import { punchScale, Flash } from "./Punch";
 import cues from "./cues.json";
+import { Sfx, buildSfx } from "./Sfx";
 import { C } from "./theme";
 
 const f = (s: number) => Math.round(s * 30);
@@ -22,6 +23,7 @@ const BEHIND: { lines: string[]; start: number; end: number }[] = [
   { lines: ["KEMASIK"], start: f(cues.numbers[4].start), end: f(cues.beaches[4].start) },
 ];
 const HITS = cues.numbers.map((n) => f(n.start));
+const SFX = buildSfx(cards, BEHIND, HITS, MAP);
 
 export const Main: React.FC = () => {
   const frame = useCurrentFrame();
@@ -35,6 +37,7 @@ export const Main: React.FC = () => {
       {cards.map((c, i) => <Card key={i} {...c} />)}
       <Subtitles hideFrom={MAP.start} hideTo={MAP.end} />
       <Flash frame={frame} hits={HITS} />
+      <Sfx hits={SFX} />
     </AbsoluteFill>
   );
 };
