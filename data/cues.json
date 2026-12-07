@@ -1,0 +1,115 @@
+{
+ "fps": 30,
+ "duration": 45.6,
+ "hook": {
+  "start": 0,
+  "end": 4.82
+ },
+ "beaches": [
+  {
+   "id": "keluang",
+   "n": 1,
+   "name": "Pantai Bukit Keluang",
+   "district": "Besut",
+   "start": 6.14,
+   "end": 6.7,
+   "words": "Bukit Keluang,",
+   "sceneStart": 4.82,
+   "sceneEnd": 12.52
+  },
+  {
+   "id": "penarik",
+   "n": 2,
+   "name": "Pantai Penarik",
+   "district": "Setiu",
+   "start": 13.64,
+   "end": 14.18,
+   "words": "Penarik,",
+   "sceneStart": 12.52,
+   "sceneEnd": 20.06
+  },
+  {
+   "id": "tokjembal",
+   "n": 3,
+   "name": "Pantai Tok Jembal",
+   "district": "Kuala Nerus",
+   "start": 21.34,
+   "end": 21.92,
+   "words": "Tok Jembal",
+   "sceneStart": 20.06,
+   "sceneEnd": 30.04
+  },
+  {
+   "id": "batuburok",
+   "n": 4,
+   "name": "Pantai Batu Burok",
+   "district": "Kuala Terengganu",
+   "start": 30.98,
+   "end": 31.94,
+   "words": "Batu Burok",
+   "sceneStart": 30.04,
+   "sceneEnd": 37.14
+  },
+  {
+   "id": "kemasik",
+   "n": 5,
+   "name": "Pantai Kemasik",
+   "district": "Kemaman",
+   "start": 38.18,
+   "end": 38.94,
+   "words": "Kemasik",
+   "sceneStart": 37.14,
+   "sceneEnd": 40.44
+  }
+ ],
+ "numbers": [
+  {
+   "n": 1,
+   "start": 4.82,
+   "end": 5.6,
+   "words": "pertama,"
+  },
+  {
+   "n": 2,
+   "start": 12.52,
+   "end": 13.02,
+   "words": "kedua,"
+  },
+  {
+   "n": 3,
+   "start": 20.06,
+   "end": 20.4,
+   "words": "ketiga"
+  },
+  {
+   "n": 4,
+   "start": 30.04,
+   "end": 30.32,
+   "words": "keempat"
+  },
+  {
+   "n": 5,
+   "start": 37.14,
+   "end": 37.48,
+   "words": "kelima"
+  }
+ ],
+ "hookNumbers": [
+  {
+   "n": 5,
+   "start": 0.0,
+   "end": 0.72,
+   "words": "5"
+  },
+  {
+   "n": 5,
+   "start": 41.18,
+   "end": 41.28,
+   "words": "5"
+  }
+ ],
+ "map": {
+  "start": 40.44,
+  "end": 45.6
+ }
+}
