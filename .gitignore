@@ -1,0 +1,6 @@
+node_modules/
+footage/
+output/
+*.mp4
+*.mov
+video/public/footage*.mp4
