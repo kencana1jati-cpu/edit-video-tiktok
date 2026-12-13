@@ -46,3 +46,7 @@ Source times refer to the original Google Drive file. Speed below 1.0 means moti
 ## Shots deliberately removed
 Long repeated briefing-hall angles (0–9.6 s, only ~6 s used); a second pass of the test handsets (19–24 s); the camera swish past the JCC door (37.6–38.6 s);
 wall-fan and window dead frames in the Communication Centre; the ARRES communication-log desk (57–61 s, sensitive on-screen logs); the static parked-truck lingering; the tail of the canopy shot.
+
+## Revision 2
+- **31.3–39.9: PBTS operators card** (lower left, dark glass panel): "PENYEDIA PBTS · CelcomDigi · Maxis · U Mobile". The names are text only, with no operator logos.
+- **40.05–45.0: official MCMC logo** (`assets/brand/mcmc-logo.png`, supplied by the client) on a white plate above the closing lines. The closing type is slightly smaller to make room.

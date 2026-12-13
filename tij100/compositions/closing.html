@@ -13,16 +13,20 @@
     .sig circle { fill:#36d6ff; }
     .shadow { text-shadow:0 4px 28px rgba(0,8,24,0.55), 0 1px 3px rgba(0,8,24,0.5); }
 
-    #cl-block { position:absolute; left:120px; width:768px; top:330px; text-align:center; }
-    .cl-pair { margin-bottom:34px; }
-    .cl-soft { font-weight:400; font-size:50px; line-height:1.15; opacity:0.92; }
-    .cl-bold { font-weight:900; font-size:76px; line-height:1.02; letter-spacing:-0.015em; white-space:nowrap; }
+    #cl-block { position:absolute; left:120px; width:768px; top:492px; text-align:center; }
+    #cl-logo { position:absolute; left:120px; width:768px; top:300px; display:flex; justify-content:center; }
+    #cl-plate { background:#ffffff; border-radius:20px; padding:16px 22px; box-shadow:0 10px 40px rgba(0,8,24,0.45); }
+    #cl-plate img { display:block; width:168px; height:auto; }
+    .cl-pair { margin-bottom:24px; }
+    .cl-soft { font-weight:400; font-size:46px; line-height:1.15; opacity:0.92; }
+    .cl-bold { font-weight:900; font-size:68px; line-height:1.02; letter-spacing:-0.015em; white-space:nowrap; }
     .cl-acc { color:#36d6ff; }
     #cl-line { width:0; height:3px; background:#36d6ff; margin:6px auto 0; width:160px; transform-origin:50% 50%; }
 
   </style>
   <div id="root" data-composition-id="closing" data-width="1080" data-height="1920">
     <div class="scrim-top" id="cl-scrim"></div>
+    <div id="cl-logo"><div id="cl-plate"><img id="cl-logo-img" src="assets/brand/mcmc-logo.png" alt="MCMC"></div></div>
     <div id="cl-block" class="shadow">
       <div class="cl-pair" id="cl-1"><div class="cl-soft"><span class="w">Memantapkan</span></div><div class="cl-bold"><span class="w">Kesiapsiagaan.</span></div></div>
       <div class="cl-pair" id="cl-2"><div class="cl-soft"><span class="w">Memperkukuh</span></div><div class="cl-bold"><span class="w">Ketersambungan.</span></div></div>
@@ -43,6 +47,8 @@
       tl.fromTo(`#cl-${n} .cl-bold .w`, { opacity: 0, scale: 1.18, filter: "blur(10px)" },
         { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out", immediateRender: true }, t + 0.18);
     });
+    // official MCMC logo lands with the first closing line and holds to the end
+    tl.fromTo("#cl-plate", { opacity: 0, scale: 0.86, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out", immediateRender: true }, 0.05);
     // earlier lines step back as the next arrives, keeping one focus
     tl.to("#cl-1", { opacity: 0.55, duration: 0.3, ease: "power1.inOut" }, 1.35);
     tl.to("#cl-1, #cl-2", { opacity: 0.55, duration: 0.3, ease: "power1.inOut" }, 2.6);

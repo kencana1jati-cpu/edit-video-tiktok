@@ -18,6 +18,10 @@
     .pb-kick { font-weight:700; font-size:34px; letter-spacing:0.32em; color:#36d6ff; margin-bottom:6px; }
     .pb-big { font-weight:900; font-size:86px; line-height:1.0; letter-spacing:-0.02em; white-space:nowrap; }
     .pb-soft { font-weight:400; font-size:58px; line-height:1.15; letter-spacing:0.01em; }
+    #pb-ops { position:absolute; left:120px; top:990px; padding:26px 34px 24px 30px; background:rgba(4,12,28,0.66); border-left:4px solid #36d6ff; border-radius:6px 16px 16px 6px; box-shadow:0 12px 40px rgba(0,6,18,0.35); }
+    #pb-ops .pb-ops-k { font-weight:700; font-size:28px; letter-spacing:0.2em; color:#8fe9ff; margin-bottom:12px; }
+    #pb-ops .op { display:flex; align-items:center; gap:16px; font-weight:800; font-size:46px; line-height:1.18; }
+    #pb-ops .op i { display:block; width:10px; height:10px; background:#36d6ff; border-radius:50%; }
     #pb-rings { position:absolute; left:0; top:0; width:1080px; height:1920px; }
     #pb-rings circle { fill:none; stroke:#36d6ff; stroke-width:2; }
 
@@ -29,6 +33,13 @@
       <div class="pb-kick"><span class="w">TINJAUAN</span></div>
       <div class="pb-big"><span class="w">Infrastruktur</span></div>
       <div class="pb-big"><span class="w">Telekomunikasi</span></div>
+    </div>
+    <div class="scrim-bot" id="pb-ops-scrim"></div>
+    <div class="shadow" id="pb-ops">
+      <div class="pb-ops-k"><span class="w">PENYEDIA</span> <span class="w">PBTS</span></div>
+      <div class="op"><i></i><span class="w">CelcomDigi</span></div>
+      <div class="op"><i></i><span class="w">Maxis</span></div>
+      <div class="op"><i></i><span class="w">U Mobile</span></div>
     </div>
     <div class="pb shadow" id="pb-b">
       <div class="pb-soft"><span class="w">Memperkukuh</span></div>
@@ -57,6 +68,15 @@
     blurOut("#pb-b .w", 9.7, 0.008);
     tl.to("#pb-scrim", { opacity: 0, duration: 0.25 }, 9.75);
 
+    // PBTS operators card: lands after the climax title, holds through the tower sequence
+    tl.fromTo("#pb-ops-scrim", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out", immediateRender: true }, 1.25);
+    tl.fromTo("#pb-ops", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out", immediateRender: true }, 1.3);
+    blurIn("#pb-ops .pb-ops-k .w", 1.4, 0.08);
+    tl.fromTo("#pb-ops .op i", { scale: 0 }, { scale: 1, duration: 0.3, stagger: 0.12, ease: "expo.out", immediateRender: true }, 1.6);
+    blurIn("#pb-ops .op .w", 1.62, 0.12, 0.2);
+    blurOut("#pb-ops .w, #pb-ops .op i", 9.55, 0.02);
+    tl.to("#pb-ops-scrim", { opacity: 0, duration: 0.3 }, 9.6);
+    tl.to("#pb-ops", { opacity: 0, duration: 0.2, ease: "power2.in" }, 9.62);
     window.__timelines = window.__timelines || {};
     window.__timelines["pbts"] = tl;
   </script>
