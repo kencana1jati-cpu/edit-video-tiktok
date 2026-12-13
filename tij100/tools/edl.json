@@ -1,0 +1,401 @@
+{
+ "fps": 30,
+ "note": "src_in/src_dur in seconds of the source file; out_dur is the on-screen length (speed = src_dur/out_dur). crop = [x,y,w,h] in source pixels (1080x1920). blur = boxes [x,y,w,h] in source pixels, applied before stabilisation so they move with the picture. A blur box may carry end coordinates [x,y,w,h,x_end,y_end]: it then travels linearly with the monitor it hides; edges are feathered.",
+ "shots": [
+  {
+   "id": "h1",
+   "out": 0.0,
+   "out_dur": 0.75,
+   "src_in": 70.5,
+   "src_dur": 0.65,
+   "crop": [
+    140,
+    120,
+    940,
+    1671
+   ],
+   "stab": true,
+   "look": "out"
+  },
+  {
+   "id": "h2",
+   "out": 0.75,
+   "out_dur": 0.75,
+   "src_in": 7.1,
+   "src_dur": 0.75,
+   "crop": [
+    420,
+    380,
+    600,
+    1067
+   ],
+   "stab": false,
+   "look": "in"
+  },
+  {
+   "id": "h3",
+   "out": 1.5,
+   "out_dur": 0.75,
+   "src_in": 30.2,
+   "src_dur": 0.75,
+   "crop": [
+    108,
+    250,
+    864,
+    1536
+   ],
+   "stab": true,
+   "look": "in"
+  },
+  {
+   "id": "h4",
+   "out": 2.25,
+   "out_dur": 0.75,
+   "src_in": 18.1,
+   "src_dur": 0.75,
+   "crop": [
+    50,
+    90,
+    980,
+    1742
+   ],
+   "stab": false,
+   "look": "out"
+  },
+  {
+   "id": "ti",
+   "out": 3.0,
+   "out_dur": 5.0,
+   "src_in": 64.0,
+   "src_dur": 2.5,
+   "crop": null,
+   "stab": true,
+   "look": "out"
+  },
+  {
+   "id": "t1",
+   "out": 8.0,
+   "out_dur": 1.5,
+   "src_in": 0.6,
+   "src_dur": 1.5,
+   "crop": null,
+   "stab": true,
+   "look": "in"
+  },
+  {
+   "id": "t2",
+   "out": 9.5,
+   "out_dur": 1.25,
+   "src_in": 6.9,
+   "src_dur": 1.25,
+   "crop": [
+    330,
+    300,
+    720,
+    1280
+   ],
+   "stab": false,
+   "look": "in"
+  },
+  {
+   "id": "t3",
+   "out": 10.75,
+   "out_dur": 1.25,
+   "src_in": 10.2,
+   "src_dur": 1.25,
+   "crop": null,
+   "stab": true,
+   "look": "in"
+  },
+  {
+   "id": "t4",
+   "out": 12.0,
+   "out_dur": 1.5,
+   "src_in": 3.2,
+   "src_dur": 1.5,
+   "crop": [
+    400,
+    250,
+    600,
+    1067
+   ],
+   "stab": true,
+   "look": "in"
+  },
+  {
+   "id": "t5",
+   "out": 13.5,
+   "out_dur": 1.25,
+   "src_in": 5.2,
+   "src_dur": 1.25,
+   "crop": [
+    0,
+    450,
+    770,
+    1369
+   ],
+   "stab": true,
+   "look": "in"
+  },
+  {
+   "id": "t6",
+   "out": 14.75,
+   "out_dur": 1.25,
+   "src_in": 8.4,
+   "src_dur": 1.25,
+   "crop": null,
+   "stab": true,
+   "look": "in"
+  },
+  {
+   "id": "c1",
+   "out": 16.0,
+   "out_dur": 1.0,
+   "src_in": 24.35,
+   "src_dur": 1.0,
+   "crop": null,
+   "stab": false,
+   "look": "in"
+  },
+  {
+   "id": "c2",
+   "out": 17.0,
+   "out_dur": 1.5,
+   "src_in": 25.5,
+   "src_dur": 1.5,
+   "crop": [
+    90,
+    250,
+    900,
+    1600
+   ],
+   "stab": true,
+   "look": "in"
+  },
+  {
+   "id": "c3",
+   "out": 18.5,
+   "out_dur": 1.5,
+   "src_in": 27.6,
+   "src_dur": 1.5,
+   "crop": null,
+   "stab": true,
+   "look": "in"
+  },
+  {
+   "id": "c4",
+   "out": 20.0,
+   "out_dur": 1.5,
+   "src_in": 32.0,
+   "src_dur": 1.5,
+   "crop": [
+    70,
+    150,
+    940,
+    1671
+   ],
+   "stab": true,
+   "look": "in"
+  },
+  {
+   "id": "c5",
+   "out": 21.5,
+   "out_dur": 1.5,
+   "src_in": 34.4,
+   "src_dur": 1.5,
+   "crop": null,
+   "stab": true,
+   "look": "in",
+   "blur": [
+    [
+     800,
+     830,
+     500,
+     470,
+     580,
+     860
+    ]
+   ]
+  },
+  {
+   "id": "d1",
+   "out": 23.0,
+   "out_dur": 0.75,
+   "src_in": 37.35,
+   "src_dur": 0.75,
+   "crop": null,
+   "stab": false,
+   "look": "in"
+  },
+  {
+   "id": "d2",
+   "out": 23.75,
+   "out_dur": 1.25,
+   "src_in": 40.4,
+   "src_dur": 1.25,
+   "crop": null,
+   "stab": true,
+   "look": "in",
+   "blur": [
+    [
+     520,
+     940,
+     380,
+     240,
+     310,
+     950
+    ]
+   ]
+  },
+  {
+   "id": "d3",
+   "out": 25.0,
+   "out_dur": 1.25,
+   "src_in": 46.6,
+   "src_dur": 1.25,
+   "crop": [
+    400,
+    711,
+    680,
+    1209
+   ],
+   "stab": true,
+   "look": "in"
+  },
+  {
+   "id": "d4",
+   "out": 26.25,
+   "out_dur": 1.25,
+   "src_in": 50.0,
+   "src_dur": 1.25,
+   "crop": [
+    0,
+    120,
+    940,
+    1671
+   ],
+   "stab": true,
+   "look": "in",
+   "blur": [
+    [
+     360,
+     820,
+     420,
+     460,
+     320,
+     880
+    ]
+   ]
+  },
+  {
+   "id": "d5",
+   "out": 27.5,
+   "out_dur": 1.0,
+   "src_in": 54.0,
+   "src_dur": 1.0,
+   "crop": null,
+   "stab": true,
+   "look": "in"
+  },
+  {
+   "id": "d6",
+   "out": 28.5,
+   "out_dur": 1.5,
+   "src_in": 61.8,
+   "src_dur": 1.5,
+   "crop": [
+    320,
+    450,
+    760,
+    1351
+   ],
+   "stab": true,
+   "look": "in"
+  },
+  {
+   "id": "p1",
+   "out": 30.0,
+   "out_dur": 1.25,
+   "src_in": 69.6,
+   "src_dur": 0.8,
+   "crop": [
+    540,
+    220,
+    540,
+    960
+   ],
+   "stab": true,
+   "look": "out"
+  },
+  {
+   "id": "p2",
+   "out": 31.25,
+   "out_dur": 1.25,
+   "src_in": 15.55,
+   "src_dur": 1.25,
+   "crop": null,
+   "stab": false,
+   "look": "out"
+  },
+  {
+   "id": "p3",
+   "out": 32.5,
+   "out_dur": 2.0,
+   "src_in": 66.5,
+   "src_dur": 1.0,
+   "crop": null,
+   "stab": true,
+   "look": "out"
+  },
+  {
+   "id": "p4",
+   "out": 34.5,
+   "out_dur": 1.0,
+   "src_in": 17.0,
+   "src_dur": 1.0,
+   "crop": [
+    180,
+    640,
+    720,
+    1280
+   ],
+   "stab": false,
+   "look": "out"
+  },
+  {
+   "id": "p5",
+   "out": 35.5,
+   "out_dur": 1.25,
+   "src_in": 14.1,
+   "src_dur": 1.25,
+   "crop": [
+    50,
+    90,
+    980,
+    1742
+   ],
+   "stab": false,
+   "look": "out"
+  },
+  {
+   "id": "p6",
+   "out": 36.75,
+   "out_dur": 3.25,
+   "src_in": 67.45,
+   "src_dur": 2.1,
+   "crop": null,
+   "stab": true,
+   "look": "out"
+  },
+  {
+   "id": "cl",
+   "out": 40.0,
+   "out_dur": 5.0,
+   "src_in": 71.35,
+   "src_dur": 3.4,
+   "crop": null,
+   "stab": true,
+   "look": "out"
+  }
+ ]
+}

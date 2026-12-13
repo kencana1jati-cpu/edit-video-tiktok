@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; font-family:"Inter", sans-serif; color:#fff; }
+    .scrim-top { position:absolute; left:0; top:0; width:1080px; height:1100px;
+      background:linear-gradient(180deg, rgba(3,9,22,0.78) 0%, rgba(3,9,22,0.55) 40%, rgba(3,9,22,0) 100%); }
+    .scrim-bot { position:absolute; left:0; top:760px; width:1080px; height:1160px;
+      background:linear-gradient(0deg, rgba(3,9,22,0.85) 0%, rgba(3,9,22,0.6) 45%, rgba(3,9,22,0) 100%); }
+    .w { display:inline-block; will-change:transform, filter, opacity; }
+    .tag { display:flex; align-items:center; gap:16px; font-weight:700; font-size:30px; letter-spacing:0.22em; color:#36d6ff; }
+    .tag .bar { display:block; width:72px; height:3px; background:#36d6ff; transform-origin:0 50%; }
+    .sig { width:38px; height:38px; }
+    .sig path { fill:none; stroke:#36d6ff; stroke-width:3.2; stroke-linecap:round; }
+    .sig circle { fill:#36d6ff; }
+    .shadow { text-shadow:0 4px 28px rgba(0,8,24,0.55), 0 1px 3px rgba(0,8,24,0.5); }
+
+    #tt-block { position:absolute; left:120px; width:768px; top:318px; text-align:center; }
+    #tt-kick { font-weight:700; font-size:28px; letter-spacing:0.15em; color:#36d6ff; line-height:1.5; }
+    #tt-line { width:140px; height:3px; background:#fff; margin:24px auto 22px; transform-origin:50% 50%; }
+    .tt-name { font-weight:800; font-size:46px; letter-spacing:0.035em; line-height:1.14; }
+    #tt-big { margin-top:18px; font-weight:900; font-size:184px; line-height:1; letter-spacing:-0.025em; white-space:nowrap; }
+    #tt-big .p { font-weight:400; color:#36d6ff; font-size:150px; position:relative; top:-10px; }
+    #tt-big .l { display:inline-block; }
+
+  </style>
+  <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
+    <div class="scrim-top" id="tt-scrim"></div>
+    <div id="tt-block" class="shadow">
+      <div id="tt-kick"><span class="w">TAKLIMAT</span> <span class="w">OPERASI</span> <span class="w">DAN</span><br><span class="w">LAWATAN</span> <span class="w">TAPAK</span></div>
+      <div id="tt-line"></div>
+      <div class="tt-name" id="tt-n1"><span class="w">TERENGGANU</span> <span class="w">INTERNATIONAL</span></div>
+      <div class="tt-name" id="tt-n2"><span class="w">SCOUT</span> <span class="w">JAMBOREE</span></div>
+      <div id="tt-big"><span class="l p">(</span><span class="l">T</span><span class="l">I</span><span class="l">J</span><span class="l">1</span><span class="l">0</span><span class="l">0</span><span class="l p">)</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, t, stagger = 0.067, d = 0.16) => tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" },
+      { opacity: 1, filter: "blur(0px)", duration: d, stagger, ease: "power2.out", immediateRender: true }, t);
+    const blurOut = (sel, t, stagger = 0.03) => tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.18, stagger, ease: "power2.in" }, t);
+    const sigIn = (pre, t) => tl.fromTo(pre + " .sig circle, " + pre + " .sig path", { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.08, ease: "none", immediateRender: true }, t);
+
+    tl.fromTo("#tt-scrim", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out", immediateRender: true }, 0);
+    blurIn("#tt-kick .w", 0.12, 0.07);
+    tl.fromTo("#tt-line", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out", immediateRender: true }, 0.4);
+    blurIn("#tt-n1 .w, #tt-n2 .w", 0.6, 0.09, 0.2);
+    // TIJ100 is the hero: letters land one frame apart from large and blurred, on the bar line at 1.0 s (4.0 s film time)
+    tl.fromTo("#tt-big .l", { opacity: 0, scale: 1.6, filter: "blur(16px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, stagger: 0.04, ease: "expo.out", immediateRender: true }, 1.0);
+    blurOut("#tt-block > *", 4.66, 0.02);
+    tl.to("#tt-scrim", { opacity: 0, duration: 0.3 }, 4.7);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["title"] = tl;
+  </script>
+</template>

@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; font-family:"Inter", sans-serif; color:#fff; }
+    .scrim-top { position:absolute; left:0; top:0; width:1080px; height:1100px;
+      background:linear-gradient(180deg, rgba(3,9,22,0.78) 0%, rgba(3,9,22,0.55) 40%, rgba(3,9,22,0) 100%); }
+    .scrim-bot { position:absolute; left:0; top:760px; width:1080px; height:1160px;
+      background:linear-gradient(0deg, rgba(3,9,22,0.85) 0%, rgba(3,9,22,0.6) 45%, rgba(3,9,22,0) 100%); }
+    .w { display:inline-block; will-change:transform, filter, opacity; }
+    .tag { display:flex; align-items:center; gap:16px; font-weight:700; font-size:30px; letter-spacing:0.22em; color:#36d6ff; }
+    .tag .bar { display:block; width:72px; height:3px; background:#36d6ff; transform-origin:0 50%; }
+    .sig { width:38px; height:38px; }
+    .sig path { fill:none; stroke:#36d6ff; stroke-width:3.2; stroke-linecap:round; }
+    .sig circle { fill:#36d6ff; }
+    .shadow { text-shadow:0 4px 28px rgba(0,8,24,0.55), 0 1px 3px rgba(0,8,24,0.5); }
+
+    #hk-block { position:absolute; left:120px; width:768px; top:430px; text-align:center; }
+    #hk-kick { font-weight:700; font-size:54px; letter-spacing:0.42em; padding-left:0.42em; }
+    #hk-big { font-weight:900; font-size:212px; line-height:0.95; letter-spacing:-0.02em; margin-top:6px; }
+    #hk-big .l { display:inline-block; }
+    #hk-ticks { display:flex; gap:12px; justify-content:center; margin-top:26px; }
+    #hk-ticks i { display:block; width:120px; height:6px; background:rgba(255,255,255,0.28); }
+    #hk-ticks i b { display:block; width:100%; height:100%; background:#36d6ff; transform-origin:0 50%; }
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div class="scrim-top" id="hk-scrim"></div>
+    <div id="hk-block" class="shadow">
+      <div id="hk-kick">MENUJU</div>
+      <div id="hk-big"><span class="l">T</span><span class="l">I</span><span class="l">J</span><span class="l">1</span><span class="l">0</span><span class="l">0</span></div>
+      <div id="hk-ticks"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, t, stagger = 0.067, d = 0.16) => tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" },
+      { opacity: 1, filter: "blur(0px)", duration: d, stagger, ease: "power2.out", immediateRender: true }, t);
+    const blurOut = (sel, t, stagger = 0.03) => tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.18, stagger, ease: "power2.in" }, t);
+    const sigIn = (pre, t) => tl.fromTo(pre + " .sig circle, " + pre + " .sig path", { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.08, ease: "none", immediateRender: true }, t);
+
+    // Frame 0 already carries the hook: the word lands from slightly large, then holds dead still.
+    tl.fromTo("#hk-big .l", { scale: 1.14, opacity: 1, filter: "blur(0px)" },
+      { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.42, stagger: 0.02, ease: "expo.out", immediateRender: true }, 0);
+    tl.fromTo("#hk-kick", { opacity: 1, scaleX: 1.12 }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "expo.out", immediateRender: true }, 0);
+    // one tick lights on every cut (0, 0.75, 1.5, 2.25)
+    [0, 0.75, 1.5, 2.25].forEach((t, i) => tl.fromTo(`#hk-ticks i:nth-child(${i + 1}) b`, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "expo.out", immediateRender: true }, t));
+    tl.to("#hk-block", { opacity: 0, filter: "blur(14px)", scale: 1.06, duration: 0.16, ease: "power3.in" }, 2.82);
+    tl.to("#hk-scrim", { opacity: 0.6, duration: 0.16 }, 2.82);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>MCMC TIJ100 — Taklimat Operasi dan Lawatan Tapak</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      :root { --ground:#05080f; --ink:#ffffff; --accent:#36d6ff; --font-display:"Inter", sans-serif; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:var(--ground); }
+      #root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:var(--font-display); }
+      #ground { position:absolute; inset:0; background:var(--ground); }
+      .cam { position:absolute; inset:0; overflow:hidden; will-change:transform; }
+      .whip { position:absolute; inset:0; transform-origin:50% 50%; }
+      .cam video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+      #vignette { position:absolute; inset:0; z-index:90; pointer-events:none;
+        background: radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(2,6,16,0.42) 100%); }
+      #flash { position:absolute; inset:0; z-index:95; background:#eaf8ff; opacity:0; }
+      #dip { position:absolute; inset:0; z-index:96; background:#02050b; opacity:0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="45" data-width="1080" data-height="1920" data-motion-blur="on">
+      <div id="ground"></div>
+      <!-- FOOTAGE: one untimed camera wrapper per shot; the <video> inside is the timed clip -->
+      <div class="cam" id="cam-h1" style="transform-origin:50% 45%; z-index:1">
+        <div class="whip" id="whip-h1"><video id="v-h1" class="clip" src="assets/clips/h1.mp4" data-start="0.00" data-duration="0.75" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-h2" style="transform-origin:50% 40%; z-index:2">
+        <div class="whip" id="whip-h2"><video id="v-h2" class="clip" src="assets/clips/h2.mp4" data-start="0.75" data-duration="0.75" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-h3" style="transform-origin:50% 40%; z-index:3">
+        <div class="whip" id="whip-h3"><video id="v-h3" class="clip" src="assets/clips/h3.mp4" data-start="1.50" data-duration="0.75" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-h4" style="transform-origin:50% 50%; z-index:4">
+        <div class="whip" id="whip-h4"><video id="v-h4" class="clip" src="assets/clips/h4.mp4" data-start="2.25" data-duration="0.75" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-ti" style="transform-origin:55% 40%; z-index:5">
+        <div class="whip" id="whip-ti"><video id="v-ti" class="clip" src="assets/clips/ti.mp4" data-start="3.00" data-duration="5.00" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-t1" style="transform-origin:68% 39%; z-index:6">
+        <div class="whip" id="whip-t1"><video id="v-t1" class="clip" src="assets/clips/t1.mp4" data-start="8.00" data-duration="1.50" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-t2" style="transform-origin:60% 45%; z-index:7">
+        <div class="whip" id="whip-t2"><video id="v-t2" class="clip" src="assets/clips/t2.mp4" data-start="9.50" data-duration="1.25" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-t3" style="transform-origin:50% 50%; z-index:8">
+        <div class="whip" id="whip-t3"><video id="v-t3" class="clip" src="assets/clips/t3.mp4" data-start="10.75" data-duration="1.25" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-t4" style="transform-origin:55% 45%; z-index:9">
+        <div class="whip" id="whip-t4"><video id="v-t4" class="clip" src="assets/clips/t4.mp4" data-start="12.00" data-duration="1.50" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-t5" style="transform-origin:40% 50%; z-index:10">
+        <div class="whip" id="whip-t5"><video id="v-t5" class="clip" src="assets/clips/t5.mp4" data-start="13.50" data-duration="1.25" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-t6" style="transform-origin:70% 45%; z-index:11">
+        <div class="whip" id="whip-t6"><video id="v-t6" class="clip" src="assets/clips/t6.mp4" data-start="14.75" data-duration="1.25" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-c1" style="transform-origin:50% 30%; z-index:12">
+        <div class="whip" id="whip-c1"><video id="v-c1" class="clip" src="assets/clips/c1.mp4" data-start="16.00" data-duration="1.00" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-c2" style="transform-origin:35% 40%; z-index:13">
+        <div class="whip" id="whip-c2"><video id="v-c2" class="clip" src="assets/clips/c2.mp4" data-start="17.00" data-duration="1.50" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-c3" style="transform-origin:50% 45%; z-index:14">
+        <div class="whip" id="whip-c3"><video id="v-c3" class="clip" src="assets/clips/c3.mp4" data-start="18.50" data-duration="1.50" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-c4" style="transform-origin:50% 50%; z-index:15">
+        <div class="whip" id="whip-c4"><video id="v-c4" class="clip" src="assets/clips/c4.mp4" data-start="20.00" data-duration="1.50" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-c5" style="transform-origin:30% 50%; z-index:16">
+        <div class="whip" id="whip-c5"><video id="v-c5" class="clip" src="assets/clips/c5.mp4" data-start="21.50" data-duration="1.50" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-d1" style="transform-origin:25% 40%; z-index:17">
+        <div class="whip" id="whip-d1"><video id="v-d1" class="clip" src="assets/clips/d1.mp4" data-start="23.00" data-duration="0.75" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-d2" style="transform-origin:40% 45%; z-index:18">
+        <div class="whip" id="whip-d2"><video id="v-d2" class="clip" src="assets/clips/d2.mp4" data-start="23.75" data-duration="1.25" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-d3" style="transform-origin:50% 50%; z-index:19">
+        <div class="whip" id="whip-d3"><video id="v-d3" class="clip" src="assets/clips/d3.mp4" data-start="25.00" data-duration="1.25" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-d4" style="transform-origin:40% 40%; z-index:20">
+        <div class="whip" id="whip-d4"><video id="v-d4" class="clip" src="assets/clips/d4.mp4" data-start="26.25" data-duration="1.25" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-d5" style="transform-origin:40% 55%; z-index:21">
+        <div class="whip" id="whip-d5"><video id="v-d5" class="clip" src="assets/clips/d5.mp4" data-start="27.50" data-duration="1.00" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-d6" style="transform-origin:55% 45%; z-index:22">
+        <div class="whip" id="whip-d6"><video id="v-d6" class="clip" src="assets/clips/d6.mp4" data-start="28.50" data-duration="1.50" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-p1" style="transform-origin:80% 35%; z-index:23">
+        <div class="whip" id="whip-p1"><video id="v-p1" class="clip" src="assets/clips/p1.mp4" data-start="30.00" data-duration="1.25" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-p2" style="transform-origin:40% 45%; z-index:24">
+        <div class="whip" id="whip-p2"><video id="v-p2" class="clip" src="assets/clips/p2.mp4" data-start="31.25" data-duration="1.25" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-p3" style="transform-origin:75% 45%; z-index:25">
+        <div class="whip" id="whip-p3"><video id="v-p3" class="clip" src="assets/clips/p3.mp4" data-start="32.50" data-duration="2.00" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-p4" style="transform-origin:50% 50%; z-index:26">
+        <div class="whip" id="whip-p4"><video id="v-p4" class="clip" src="assets/clips/p4.mp4" data-start="34.50" data-duration="1.00" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-p5" style="transform-origin:55% 55%; z-index:27">
+        <div class="whip" id="whip-p5"><video id="v-p5" class="clip" src="assets/clips/p5.mp4" data-start="35.50" data-duration="1.25" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-p6" style="transform-origin:90% 38%; z-index:28">
+        <div class="whip" id="whip-p6"><video id="v-p6" class="clip" src="assets/clips/p6.mp4" data-start="36.75" data-duration="3.25" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div class="cam" id="cam-cl" style="transform-origin:50% 60%; z-index:29">
+        <div class="whip" id="whip-cl"><video id="v-cl" class="clip" src="assets/clips/cl.mp4" data-start="40.00" data-duration="5.00" data-track-index="0" muted playsinline></video></div>
+      </div>
+      <div id="vignette"></div>
+      <div id="flash" class="clip" data-start="0" data-duration="45" data-track-index="2" data-layout-ignore></div>
+      <div id="dip" class="clip" data-start="0" data-duration="45" data-track-index="2" data-layout-ignore></div>
+      <!-- GRAPHICS: one typography scene per chapter -->
+    <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:100"></div>
+    <div id="title" data-composition-id="title" data-composition-src="compositions/title.html" data-start="3" data-duration="5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:100"></div>
+    <div id="taklimat" data-composition-id="taklimat" data-composition-src="compositions/taklimat.html" data-start="8" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:100"></div>
+    <div id="jcc" data-composition-id="jcc" data-composition-src="compositions/jcc.html" data-start="16" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:100"></div>
+    <div id="jcomc" data-composition-id="jcomc" data-composition-src="compositions/jcomc.html" data-start="23" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:100"></div>
+    <div id="pbts" data-composition-id="pbts" data-composition-src="compositions/pbts.html" data-start="30" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:100"></div>
+    <div id="closing" data-composition-id="closing" data-composition-src="compositions/closing.html" data-start="40" data-duration="5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:100"></div>
+      <!-- SOUND: original score + Pixabay-licensed effects -->
+      <audio id="score" class="clip" src="assets/audio/score.wav" data-start="0" data-duration="45" data-volume="0.9" data-track-index="2"></audio>
+    <audio id="sx-hit1" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="2.955" data-volume="0.45" data-duration="2.11" data-playback-rate="1" data-track-index="3"></audio>
+    <audio id="sx-wh1" class="clip" src="assets/audio/sfx/whoosh.mp3" data-start="7.84" data-volume="0.5" data-duration="0.63" data-playback-rate="0.9" data-track-index="3"></audio>
+    <audio id="sx-wh2" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="15.84" data-volume="0.45" data-duration="0.51" data-playback-rate="1.12" data-track-index="3"></audio>
+    <audio id="sx-wh3" class="clip" src="assets/audio/sfx/whoosh.mp3" data-start="22.84" data-volume="0.5" data-duration="0.57" data-playback-rate="1.0" data-track-index="3"></audio>
+    <audio id="sx-hit2" class="clip" src="assets/audio/sfx/impact-bass-2.mp3" data-start="29.985" data-volume="0.42" data-duration="2.59" data-playback-rate="1" data-track-index="3"></audio>
+    <audio id="sx-hit3" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="39.955" data-volume="0.38" data-duration="2.11" data-playback-rate="1" data-track-index="3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // [shot id, start, duration, from [scale,x,y], to [scale,x,y], ease]
+      const MOVES = [
+      ["h1", 0.00, 0.75, [1.24, 0, 0], [1.06, 0, 0], "expo.out"],
+      ["h2", 0.75, 0.75, [1.2, 0, 0], [1.05, 0, 0], "expo.out"],
+      ["h3", 1.50, 0.75, [1.2, 0, 0], [1.05, 0, 0], "expo.out"],
+      ["h4", 2.25, 0.75, [1.18, 0, 0], [1.04, 0, 0], "expo.out"],
+      ["ti", 3.00, 5.00, [1.0, 0, 0], [1.1, 0, -24], "power1.inOut"],
+      ["t1", 8.00, 1.50, [1.0, 0, 0], [1.08, 0, 0], "power1.inOut"],
+      ["t2", 9.50, 1.25, [1.08, 0, 0], [1.0, 0, 0], "power2.out"],
+      ["t3", 10.75, 1.25, [1.1, -30, 0], [1.1, 30, 0], "none"],
+      ["t4", 12.00, 1.50, [1.0, 0, 0], [1.07, 0, 0], "power1.inOut"],
+      ["t5", 13.50, 1.25, [1.06, 0, 0], [1.0, 0, 0], "power2.out"],
+      ["t6", 14.75, 1.25, [1.0, 0, 0], [1.06, 0, 0], "power1.inOut"],
+      ["c1", 16.00, 1.00, [1.1, 0, 0], [1.0, 0, 0], "expo.out"],
+      ["c2", 17.00, 1.50, [1.0, 0, 0], [1.08, 0, 0], "power1.inOut"],
+      ["c3", 18.50, 1.50, [1.06, 0, 0], [1.0, 0, 0], "power2.out"],
+      ["c4", 20.00, 1.50, [1.08, 28, 0], [1.08, -28, 0], "none"],
+      ["c5", 21.50, 1.50, [1.0, 0, 0], [1.06, 0, 0], "power1.inOut"],
+      ["d1", 23.00, 0.75, [1.12, 0, 0], [1.0, 0, 0], "expo.out"],
+      ["d2", 23.75, 1.25, [1.0, 0, 0], [1.06, 0, 0], "power1.inOut"],
+      ["d3", 25.00, 1.25, [1.1, -24, 0], [1.1, 24, 0], "none"],
+      ["d4", 26.25, 1.25, [1.06, 0, 0], [1.0, 0, 0], "power2.out"],
+      ["d5", 27.50, 1.00, [1.0, 0, 0], [1.06, 0, 0], "power1.inOut"],
+      ["d6", 28.50, 1.50, [1.06, 0, 0], [1.0, 0, 0], "power2.out"],
+      ["p1", 30.00, 1.25, [1.32, 0, 0], [1.04, 0, 0], "expo.out"],
+      ["p2", 31.25, 1.25, [1.0, 0, 0], [1.08, 0, 0], "power1.inOut"],
+      ["p3", 32.50, 2.00, [1.0, 0, 0], [1.12, 0, 0], "power1.inOut"],
+      ["p4", 34.50, 1.00, [1.1, 0, 0], [1.0, 0, 0], "power2.out"],
+      ["p5", 35.50, 1.25, [1.0, 0, 0], [1.07, 0, 0], "power1.inOut"],
+      ["p6", 36.75, 3.25, [1.0, 0, 0], [1.16, 0, 0], "power1.inOut"],
+      ["cl", 40.00, 5.00, [1.12, 0, 0], [1.0, 0, 0], "power2.out"]
+      ];
+      MOVES.forEach(([id, s, d, a, b, ease]) => {
+        tl.fromTo("#cam-" + id, { scale: a[0], x: a[1], y: a[2] },
+          { scale: b[0], x: b[1], y: b[2], duration: d, ease, immediateRender: false }, s);
+      });
+      // Zoom-whip into each chapter: outgoing shot accelerates into a push and lift, incoming lands from the
+      // same overscan. The scale (>=1.3) always covers the frame edge, and motion blur smears the move.
+      [["ti", "t1", 8.0], ["t6", "c1", 16.0], ["c5", "d1", 23.0]].forEach(([out, inn, t]) => {
+        tl.fromTo("#whip-" + out, { scale: 1, yPercent: 0 }, { scale: 1.32, yPercent: -9, duration: 0.17, ease: "power3.in", immediateRender: false }, t - 0.17);
+        tl.fromTo("#whip-" + inn, { scale: 1.32, yPercent: 9 }, { scale: 1, yPercent: 0, duration: 0.32, ease: "expo.out", immediateRender: false }, t);
+      });
+      // Light flashes on the two big impacts (title reveal, PBTS climax).
+      tl.fromTo("#flash", { opacity: 0.85 }, { opacity: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, 3.0);
+      tl.fromTo("#flash", { opacity: 0.9 }, { opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, 30.0);
+      // Dip cut into the closing, then a slow fall to dusk under the last line.
+      tl.fromTo("#dip", { opacity: 0 }, { opacity: 0.55, duration: 0.1, ease: "power1.in", immediateRender: false }, 39.9);
+      tl.to("#dip", { opacity: 0, duration: 0.25, ease: "power2.out" }, 40.0);
+      tl.to("#dip", { opacity: 0.5, duration: 1.2, ease: "power1.inOut" }, 43.8);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

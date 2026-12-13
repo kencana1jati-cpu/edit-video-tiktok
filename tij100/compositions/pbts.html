@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; font-family:"Inter", sans-serif; color:#fff; }
+    .scrim-top { position:absolute; left:0; top:0; width:1080px; height:1100px;
+      background:linear-gradient(180deg, rgba(3,9,22,0.78) 0%, rgba(3,9,22,0.55) 40%, rgba(3,9,22,0) 100%); }
+    .scrim-bot { position:absolute; left:0; top:760px; width:1080px; height:1160px;
+      background:linear-gradient(0deg, rgba(3,9,22,0.85) 0%, rgba(3,9,22,0.6) 45%, rgba(3,9,22,0) 100%); }
+    .w { display:inline-block; will-change:transform, filter, opacity; }
+    .tag { display:flex; align-items:center; gap:16px; font-weight:700; font-size:30px; letter-spacing:0.22em; color:#36d6ff; }
+    .tag .bar { display:block; width:72px; height:3px; background:#36d6ff; transform-origin:0 50%; }
+    .sig { width:38px; height:38px; }
+    .sig path { fill:none; stroke:#36d6ff; stroke-width:3.2; stroke-linecap:round; }
+    .sig circle { fill:#36d6ff; }
+    .shadow { text-shadow:0 4px 28px rgba(0,8,24,0.55), 0 1px 3px rgba(0,8,24,0.5); }
+
+    .pb { position:absolute; left:120px; width:768px; top:336px; }
+    .pb .tag { margin-bottom:20px; }
+    .pb-kick { font-weight:700; font-size:34px; letter-spacing:0.32em; color:#36d6ff; margin-bottom:6px; }
+    .pb-big { font-weight:900; font-size:86px; line-height:1.0; letter-spacing:-0.02em; white-space:nowrap; }
+    .pb-soft { font-weight:400; font-size:58px; line-height:1.15; letter-spacing:0.01em; }
+    #pb-rings { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+    #pb-rings circle { fill:none; stroke:#36d6ff; stroke-width:2; }
+
+  </style>
+  <div id="root" data-composition-id="pbts" data-width="1080" data-height="1920">
+    <div class="scrim-top" id="pb-scrim"></div>
+    <div class="pb shadow" id="pb-a">
+      <div class="tag"><svg class="sig" viewBox="0 0 40 40"><circle cx="20" cy="30" r="3.2"/><path class="a1" d="M13 23 a9.9 9.9 0 0 1 14 0"/><path class="a2" d="M8 18 a17 17 0 0 1 24 0"/><path class="a3" d="M3 13 a24 24 0 0 1 34 0"/></svg><span class="bar"></span><span>04</span></div>
+      <div class="pb-kick"><span class="w">TINJAUAN</span></div>
+      <div class="pb-big"><span class="w">Infrastruktur</span></div>
+      <div class="pb-big"><span class="w">Telekomunikasi</span></div>
+    </div>
+    <div class="pb shadow" id="pb-b">
+      <div class="pb-soft"><span class="w">Memperkukuh</span></div>
+      <div class="pb-big" id="pb-b-big"><span class="w l">K</span><span class="w l">e</span><span class="w l">t</span><span class="w l">e</span><span class="w l">r</span><span class="w l">s</span><span class="w l">a</span><span class="w l">m</span><span class="w l">b</span><span class="w l">u</span><span class="w l">n</span><span class="w l">g</span><span class="w l">a</span><span class="w l">n</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const blurIn = (sel, t, stagger = 0.067, d = 0.16) => tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" },
+      { opacity: 1, filter: "blur(0px)", duration: d, stagger, ease: "power2.out", immediateRender: true }, t);
+    const blurOut = (sel, t, stagger = 0.03) => tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.18, stagger, ease: "power2.in" }, t);
+    const sigIn = (pre, t) => tl.fromTo(pre + " .sig circle, " + pre + " .sig path", { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.08, ease: "none", immediateRender: true }, t);
+
+    tl.fromTo("#pb-scrim", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out", immediateRender: true }, 0.0);
+    // A: lands with the climax impact
+    sigIn("#pb-a", 0.12);
+    tl.fromTo("#pb-a .tag .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out", immediateRender: true }, 0.15);
+    blurIn("#pb-a .tag > span:last-child", 0.18);
+    tl.fromTo("#pb-a .pb-kick .w", { opacity: 0, scaleX: 1.4, filter: "blur(8px)" }, { opacity: 1, scaleX: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: true }, 0.2);
+    tl.fromTo("#pb-a .pb-big .w", { opacity: 0, y: 40, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, stagger: 0.12, ease: "expo.out", immediateRender: true }, 0.32);
+    blurOut("#pb-a .w, #pb-a .tag > *", 4.25, 0.02);
+    // B: on the second hit (35.0 s)
+    blurIn("#pb-b .pb-soft .w", 5.05);
+    tl.fromTo("#pb-b-big .l", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.033, ease: "power2.out", immediateRender: true }, 5.25);
+    tl.fromTo("#pb-b-big .l", { color: "#ffffff" }, { color: "#36d6ff", duration: 0.25, stagger: 0.03, ease: "none", immediateRender: false }, 7.2);
+    blurOut("#pb-b .w", 9.7, 0.008);
+    tl.to("#pb-scrim", { opacity: 0, duration: 0.25 }, 9.75);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["pbts"] = tl;
+  </script>
+</template>

@@ -1,0 +1,10 @@
+# Official footage and anything derived from it is never committed (this repository is public).
+final/
+tij100/assets/clips/
+tij100/.work/
+tij100/.hyperframes/
+tij100/.transcode-cache/
+tij100/renders/
+*.mp4
+*.mov
+!tij100/assets/audio/**
