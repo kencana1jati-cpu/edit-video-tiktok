@@ -207,36 +207,36 @@ def scene(name, dur, cams, reveals, label=None, title=None, sub=None):
 scene("intro", 3.2, [(0, C["world"]), (3.2, C["asia"])], [(0, "2026-01-01T00:00:00")])
 scene("home", 5.0, [(0, C["asia"]), (1.4, C["my"]), (5, C["kt"])],
       [(0.3, "2026-01-01T00:00:00"), (4.6, "2026-04-15T12:00:00")],
-      "JANUARI - APRIL", "Pangkalan:\nKuala Terengganu", "Rumah, kerja & makan angin\nsekitar Semenanjung")
+      "JANUARY - APRIL", "Home base:\nKuala Terengganu", "Home, work & road trips\naround the Peninsula")
 scene("komodo", 6.5, [(0, C["kt"]), (0.7, C["my"]), (2.0, C["lbj_wide"]), (3.2, C["flores"]), (5.6, C["flores"]), (6.5, C["lbj_wide"])],
       [(0, "2026-04-15T12:00:00"), (0.5, "2026-04-16T11:00:00"), (2.7, "2026-04-16T16:45:00"), (5.4, "2026-04-19T07:55:00"), (6.5, "2026-04-20T03:00:00")],
-      "APRIL", "Labuan Bajo\n& Pulau Komodo", "Jelajah pulau di\nNusa Tenggara Timur, Indonesia")
+      "APRIL", "Labuan Bajo\n& Komodo Island", "Island hopping in\nEast Nusa Tenggara, Indonesia")
 scene("toba", 6.0, [(0, C["lbj_wide"]), (1.2, C["sum_wide"]), (2.4, C["toba"]), (5.2, C["toba"]), (6.0, C["sum_wide"])],
       [(0, "2026-04-20T03:00:00"), (0.5, "2026-05-28T14:30:00"), (1.7, "2026-05-28T15:45:00"), (5.2, "2026-06-01T17:40:00"), (6.0, "2026-06-01T19:00:00")],
-      "MEI", "Medan &\nTasik Toba", "Samosir, Tongging & Berastagi\nSumatera Utara, Indonesia")
+      "MAY", "Medan &\nLake Toba", "Samosir, Tongging & Berastagi\nNorth Sumatra, Indonesia")
 scene("islands", 4.6, [(0, C["sum_wide"]), (1.0, C["my"]), (2.0, C["islands"]), (4.6, C["islands"])],
       [(0, "2026-06-01T19:00:00"), (1.6, "2026-06-15T12:00:00"), (4.2, "2026-06-28T00:00:00")],
-      "JUN", "Pulau Kapas", "Laut biru Terengganu")
+      "JUNE", "Kapas Island", "Terengganu's blue waters")
 scene("prd", 6.0, [(0, C["islands"]), (0.8, C["my"]), (2.0, C["prd_wide"]), (3.1, C["prd"]), (5.4, C["prd"]), (6.0, C["prd_wide"])],
       [(0, "2026-06-28T00:00:00"), (0.5, "2026-06-29T14:15:00"), (2.7, "2026-06-29T18:25:00"), (5.4, "2026-07-03T15:35:00"), (6.0, "2026-07-03T19:40:00")],
-      "JUN - JULAI", "Shenzhen,\nHong Kong & Macau", "3 bandar, 3 wilayah\ndalam 5 hari")
+      "JUNE - JULY", "Shenzhen,\nHong Kong & Macau", "3 cities, 3 territories\nin 5 days")
 scene("kenyir", 4.8, [(0, C["prd_wide"]), (1.2, C["my"]), (2.2, C["islands"]), (4.8, cam(102.75, 5.4, 260))],
       [(0, "2026-07-03T19:40:00"), (1.6, "2026-07-29T00:00:00"), (4.6, "2026-11-11T00:00:00")],
-      "JULAI - OKTOBER", "Tasik Kenyir\n& Perhentian", "Tasik, hutan &\npulau-pulau Pantai Timur")
+      "JULY - OCTOBER", "Lake Kenyir\n& Perhentian", "Lakes, jungle &\nEast Coast islands")
 scene("europe", 9.0, [(0, cam(102.75, 5.4, 260)), (0.8, C["my"]), (2.4, C["long"]), (3.2, C["long"]), (3.9, C["lon"]), (4.9, C["lon"]), (5.5, C["eu"]), (6.1, C["spain"]), (7.8, C["spain"]), (9.0, C["long"])],
       [(0, "2026-11-11T00:00:00"), (0.6, "2026-11-12T09:00:00"), (3.2, "2026-11-13T02:40:00"), (4.9, "2026-11-15T16:30:00"), (5.9, "2026-11-15T19:20:00"), (7.8, "2026-11-22T15:50:00"), (9.0, "2026-11-23T09:00:00")],
-      "NOVEMBER", "London,\nGranada & Madrid", "Abu Dhabi - England - Sepanyol\n5,500+ km sekali terbang")
+      "NOVEMBER", "London,\nGranada & Madrid", "Abu Dhabi - England - Spain\n5,500+ km in one flight")
 scene("stats", 7.0, [(0, C["long"]), (7, cam(80, 15, 11500))],
       [(0, "2026-11-24T00:00:00"), (7, "2026-12-31T23:59:00")])
 scene("outro", 4.4, [(0, cam(80, 15, 11500)), (4.4, cam(80, 15, 11000))],
       [(0, "2026-12-31T23:59:00")])
 LABELS = {
     "home": [(103.14, 5.33, "Kuala Terengganu"), (101.69, 3.14, "Kuala Lumpur"), (103.33, 3.81, "Kuantan")],
-    "komodo": [(119.88, -8.50, "Labuan Bajo"), (119.45, -8.56, "Pulau Komodo"), (119.60, -8.68, "Pulau Padar"), (115.17, -8.70, "Bali")],
-    "toba": [(98.67, 3.59, "Medan"), (98.97, 2.45, "Tasik Toba"), (98.51, 3.19, "Berastagi"), (98.72, 2.65, "Samosir")],
-    "islands": [(103.26, 5.22, "Pulau Kapas"), (103.14, 5.33, "Kuala Terengganu"), (103.20, 5.08, "Marang")],
+    "komodo": [(119.88, -8.50, "Labuan Bajo"), (119.45, -8.56, "Komodo Island"), (119.60, -8.68, "Padar Island"), (115.17, -8.70, "Bali")],
+    "toba": [(98.67, 3.59, "Medan"), (98.97, 2.45, "Lake Toba"), (98.51, 3.19, "Berastagi"), (98.72, 2.65, "Samosir")],
+    "islands": [(103.26, 5.22, "Kapas Island"), (103.14, 5.33, "Kuala Terengganu"), (103.20, 5.08, "Marang")],
     "prd": [(114.06, 22.54, "Shenzhen"), (114.17, 22.28, "Hong Kong"), (113.54, 22.19, "Macau")],
-    "kenyir": [(102.75, 5.02, "Tasik Kenyir"), (102.74, 5.91, "Pulau Perhentian"), (103.14, 5.33, "Kuala Terengganu")],
+    "kenyir": [(102.75, 5.02, "Lake Kenyir"), (102.74, 5.91, "Perhentian Islands"), (103.14, 5.33, "Kuala Terengganu")],
     "europe": [(-0.13, 51.51, "London"), (54.37, 24.45, "Abu Dhabi"), (-3.60, 37.18, "Granada"), (-4.42, 36.72, "Malaga"), (-3.70, 40.42, "Madrid"), (101.69, 3.14, "Kuala Lumpur")],
 }
 for _k, _v in LABELS.items():
@@ -291,7 +291,7 @@ def cur_scene(t):
 
 
 # ---------------------------------------------------------------- drawing
-MONTHS_MS = ["JAN", "FEB", "MAC", "APR", "MEI", "JUN", "JUL", "OGO", "SEP", "OKT", "NOV", "DIS"]
+MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 
 
 def fmt_int(n):
@@ -381,7 +381,7 @@ def draw_frame(fig, ax, fi):
         dyn.append(ax.scatter([head[0]], [head[1]], s=260, color=col, alpha=0.3, linewidths=0, zorder=6))
         dyn.append(ax.scatter([head[0]], [head[1]], s=70, color="white", edgecolors=col, linewidths=2.5, zorder=6.1))
         if head[2]:
-            dyn.append(ftext(0.5, 0.36, "✈  TERBANG", ha="center", fontsize=30, family="DejaVu Sans", color=PINK, weight="bold",
+            dyn.append(ftext(0.5, 0.36, "✈  FLYING", ha="center", fontsize=30, family="DejaVu Sans", color=PINK, weight="bold",
                                 alpha=0.9 * fade(lt, 0, s["t1"] - s["t0"], 0.2, 0.2)))
 
     # place labels for this chapter
@@ -406,8 +406,8 @@ def draw_frame(fig, ax, fi):
     if s["name"] == "intro":
         a = fade(lt, 0, dur + 1, 0.6, 0.6) if lt < dur - 0.5 else max(0, (dur - lt) / 0.5)
         dyn.append(ftext(0.5, 0.60, "2026", ha="center", va="center", fontsize=210, weight="heavy", color=ACC, alpha=a))
-        dyn.append(ftext(0.5, 0.505, "PERJALANANKU", ha="center", va="center", fontsize=64, weight="bold", color="white", alpha=a))
-        dyn.append(ftext(0.5, 0.455, "setahun dalam satu peta", ha="center", va="center", fontsize=30, color="#9fb2e0", alpha=a))
+        dyn.append(ftext(0.5, 0.505, "MY JOURNEY", ha="center", va="center", fontsize=64, weight="bold", color="white", alpha=a))
+        dyn.append(ftext(0.5, 0.455, "one year, one map", ha="center", va="center", fontsize=30, color="#9fb2e0", alpha=a))
     elif s["title"]:
         a = fade(lt, 0.15, dur, 0.4, 0.35)
         dy = 0.012 * (1 - ease(lt / 0.5))
@@ -418,10 +418,10 @@ def draw_frame(fig, ax, fi):
     if s["name"] not in ("intro", "stats", "outro"):
         dt = datetime.utcfromtimestamp(rev + 8 * 3600)
         km = AK[np.searchsorted(AT, rev, side="right") - 1] if rev >= AT[0] else 0
-        dyn.append(ftext(0.07, 0.085, f"{dt.day:02d} {MONTHS_MS[dt.month - 1]} {dt.year}", fontsize=34, weight="bold", color="white"))
-        dyn.append(ftext(0.07, 0.055, "tarikh", fontsize=20, color="#7f8fbf"))
+        dyn.append(ftext(0.07, 0.085, f"{dt.day:02d} {MONTHS[dt.month - 1]} {dt.year}", fontsize=34, weight="bold", color="white"))
+        dyn.append(ftext(0.07, 0.055, "date", fontsize=20, color="#7f8fbf"))
         dyn.append(ftext(0.93, 0.085, f"{fmt_int(km)} km", ha="right", fontsize=34, weight="bold", color=CYAN))
-        dyn.append(ftext(0.93, 0.055, "jumlah jarak perjalanan", ha="right", fontsize=20, color="#7f8fbf"))
+        dyn.append(ftext(0.93, 0.055, "total distance travelled", ha="right", fontsize=20, color="#7f8fbf"))
         # progress bar of the year
         prog = (rev - Y0) / (Y1 - Y0)
         dyn.append(fbox(Rectangle((0.07, 0.035), 0.86, 0.004, transform=fig.transFigure, color="#24305a", zorder=9)))
@@ -430,12 +430,12 @@ def draw_frame(fig, ax, fi):
     if s["name"] == "stats":
         a = fade(lt, 0, dur + 5, 0.5)
         dyn.append(fbox(Rectangle((0, 0), 1, 1, transform=fig.transFigure, color=BG, alpha=0.72 * a, zorder=8.5)))
-        dyn.append(ftext(0.5, 0.905, "REKAP 2026", ha="center", fontsize=44, weight="heavy", color=ACC, alpha=a))
+        dyn.append(ftext(0.5, 0.905, "2026 RECAP", ha="center", fontsize=44, weight="heavy", color=ACC, alpha=a))
         items = [
-            (TOTAL_KM, "km dilalui", f"= {TOTAL_KM / 40075:.1f}x lilitan Bumi", CYAN),
-            (FLY_KM, "km di udara", f"{len(arcs)} penerbangan", PINK),
-            (N_PLACES, "tempat dilawati", "", ACC),
-            (8, "negara & wilayah", "MY  ID  CN  HK  MO  AE  GB  ES", "white"),
+            (TOTAL_KM, "km travelled", f"= {TOTAL_KM / 40075:.1f}x around the Earth", CYAN),
+            (FLY_KM, "km in the air", f"{len(arcs)} flights", PINK),
+            (N_PLACES, "places visited", "", ACC),
+            (8, "countries & territories", "MY  ID  CN  HK  MO  AE  GB  ES", "white"),
         ]
         for i, (val, lab, sub, col) in enumerate(items):
             st = 0.3 + 0.55 * i
@@ -444,13 +444,15 @@ def draw_frame(fig, ax, fi):
             yy = 0.80 - i * 0.135
             dyn.append(ftext(0.07, yy, fmt_int(val * u), fontsize=78, weight="heavy", color=col, alpha=ai))
             dyn.append(ftext(0.07, yy - 0.03, lab, fontsize=30, weight="bold", color="white", alpha=ai))
-            if sub:
+            if sub and i == 3:  # country codes go on their own line under the label
+                dyn.append(ftext(0.07, yy - 0.058, sub, fontsize=22, color="#9fb2e0", alpha=ai))
+            elif sub:
                 dyn.append(ftext(0.93, yy - 0.03, sub, ha="right", fontsize=22, color="#9fb2e0", alpha=ai))
         # monthly bars
         bt = 2.8
         ab = min(1, max(0, (lt - bt) / 0.4)) * a
         if ab > 0:
-            dyn.append(ftext(0.07, 0.235, "Jarak setiap bulan", fontsize=26, weight="bold", color="white", alpha=ab))
+            dyn.append(ftext(0.07, 0.235, "Distance per month", fontsize=26, weight="bold", color="white", alpha=ab))
             mx = MONTH_KM.max()
             for m in range(12):
                 g = ease((lt - bt - 0.08 * m) / 0.8)
@@ -459,19 +461,19 @@ def draw_frame(fig, ax, fi):
                 col = PINK if MONTH_KM[m] == mx else CYAN
                 dyn.append(fbox(Rectangle((x0 + 0.006, 0.06), 0.86 / 12 - 0.012, max(bh, 0.002),
                                                     transform=fig.transFigure, color=col, alpha=0.9 * ab, zorder=9)))
-                dyn.append(ftext(x0 + 0.86 / 24, 0.04, MONTHS_MS[m][:3], ha="center", fontsize=15, color="#9fb2e0", alpha=ab, zorder=9))
+                dyn.append(ftext(x0 + 0.86 / 24, 0.04, MONTHS[m][:3], ha="center", fontsize=15, color="#9fb2e0", alpha=ab, zorder=9))
             m = int(MONTH_KM.argmax())
             dyn.append(ftext(0.07 + (m + 0.5) * 0.86 / 12, 0.06 + 0.14 * ease((lt - bt - 0.08 * m) / 0.8) + 0.008,
                                 f"{fmt_int(MONTH_KM[m])} km", ha="right", fontsize=18, weight="bold", color=PINK, alpha=ab, zorder=9))
 
     if s["name"] == "outro":
         a = fade(lt, 0, dur + 5, 0.6)
-        dyn.append(ftext(0.5, 0.86, "Terima kasih, 2026", ha="center", fontsize=58, weight="heavy", color="white", alpha=a))
-        dyn.append(ftext(0.5, 0.825, f"{fmt_int(TOTAL_KM)} km  ·  8 negara  ·  {fmt_int(N_PLACES)} tempat",
+        dyn.append(ftext(0.5, 0.86, "Thank you, 2026", ha="center", fontsize=58, weight="heavy", color="white", alpha=a))
+        dyn.append(ftext(0.5, 0.825, f"{fmt_int(TOTAL_KM)} km  ·  8 countries  ·  {fmt_int(N_PLACES)} places",
                             ha="center", fontsize=28, color="#b9c6ea", alpha=a))
         a2 = min(1, max(0, (lt - 1.2) / 0.6))
-        dyn.append(ftext(0.5, 0.13, "Destinasi seterusnya: 2027", ha="center", fontsize=46, weight="heavy", color=ACC, alpha=a2))
-        dyn.append(ftext(0.5, 0.095, "Ke mana pula kita tahun depan?", ha="center", fontsize=28, color="white", alpha=a2))
+        dyn.append(ftext(0.5, 0.13, "Next stop: 2027", ha="center", fontsize=52, weight="heavy", color=ACC, alpha=a2))
+        dyn.append(ftext(0.5, 0.095, "Where to next year?", ha="center", fontsize=28, color="white", alpha=a2))
         # fade to black at the very end
         fo = max(0, (lt - (dur - 0.7)) / 0.7)
         if fo > 0:
