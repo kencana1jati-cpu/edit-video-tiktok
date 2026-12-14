@@ -388,8 +388,13 @@ def draw_frame(fig, ax, fi):
     dur = s["t1"] - s["t0"]
     la = fade(lt, 0.8, dur, 0.5, 0.4)
     if la > 0:
+        shown = []
         for lx, ly, name in LABELS.get(s["name"], []):
+            # skip labels that would collide with one already placed at this zoom
+            if any(abs(lx - px) < w * 0.25 and abs(ly - py) < h * 0.03 for px, py in shown):
+                continue
             if cx - w * 0.42 < lx < cx + w * 0.42 and cy - h * 0.40 < ly < cy + h * 0.22:
+                shown.append((lx, ly))
                 dyn.append(ax.scatter([lx], [ly], s=30, color=ACC, edgecolors="white", linewidths=1, alpha=la, zorder=7))
                 dyn.append(ax.annotate(name, (lx, ly), xytext=(10, 8), textcoords="offset points", fontsize=21,
                                        weight="bold", color="white", alpha=la, zorder=7,
