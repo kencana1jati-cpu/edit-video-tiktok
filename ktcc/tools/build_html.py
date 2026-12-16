@@ -92,7 +92,7 @@ open(os.path.join(ROOT, "captions_ms.srt"), "w").write("".join(
 pushes = []
 for i, s in enumerate(edl["shots"]):
     a, b = s["out"]
-    z0, z1 = (1.10, 1.0) if s["id"] == "h1" else ((1.0, 1.05) if i % 2 else (1.05, 1.0))
+    z0, z1 = (1.10, 1.0) if s["id"] == "h1" else (1.0, 1.03)
     pushes.append(f'      tl.fromTo("#cam", {{ scale: {z0} }}, {{ scale: {z1}, duration: {b-a:.2f}, ease: "{"expo.out" if s["id"]=="h1" else "none"}", immediateRender: {"true" if i==0 else "false"} }}, {a:.2f});')
 open(os.path.join(ROOT, "index.html"), "w").write(f'''<!doctype html>
 <html lang="ms">

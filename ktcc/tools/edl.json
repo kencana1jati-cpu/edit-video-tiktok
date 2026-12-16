@@ -1,25 +1,266 @@
 {
-  "fps": 30,
-  "comment": "out = timeline seconds (narration clock), src = source seconds. Source takes: 0-5.7, 5.7-9.0, 9.0-23.6, 23.6-28.17, 28.17-57.93",
-  "shots": [
-    {"id":"h1","out":[0.00,2.70],"src":[42.40,44.20],"note":"HOOK glimpse: waves on the rocks (slow-mo)"},
-    {"id":"k1","out":[2.70,5.60],"src":[0.00,2.90],"note":"KTCC Mall (recognition)"},
-    {"id":"k2","out":[5.60,7.30],"src":[3.60,5.30],"note":"walkway"},
-    {"id":"k3","out":[7.30,9.80],"src":[5.90,8.90],"note":"road out of KTCC"},
-    {"id":"r1","out":[9.80,13.70],"src":[9.10,15.70],"stab":true,"note":"scramble through the bushes, ramped"},
-    {"id":"r2","out":[13.70,16.70],"src":[15.70,18.70],"stab":true,"note":"rocks open onto the sea wall"},
-    {"id":"b1","out":[16.70,19.70],"src":[23.70,26.00],"note":"path along the benteng"},
-    {"id":"s1","out":[19.70,24.20],"src":[19.90,23.10],"note":"surfers, tengkujuh swell (slow-mo)"},
-    {"id":"w1","out":[24.20,27.60],"src":[28.20,30.40],"note":"onto the breakwater (slow-mo)"},
-    {"id":"w2","out":[27.60,31.90],"src":[34.60,37.40],"note":"pier toward the end marker (rumah api)"},
-    {"id":"d1","out":[31.90,35.30],"src":[31.60,35.00],"note":"drawbridge pan"},
-    {"id":"d2","out":[35.30,38.60],"src":[37.40,40.70],"note":"view over the rocks and sea"},
-    {"id":"f1","out":[38.60,40.50],"src":[30.30,31.60],"note":"angler (ngail)"},
-    {"id":"f2","out":[40.50,42.40],"src":[26.00,28.10],"note":"people sitting by the wall (lepak)"},
-    {"id":"c1","out":[42.40,49.70],"src":[42.00,49.30],"note":"CLIMAX: wind and waves, real time"},
-    {"id":"j1","out":[49.70,51.70],"src":[49.30,51.30],"note":"waves continue"},
-    {"id":"j2","out":[51.70,55.00],"src":[51.60,54.90],"note":"looking back along the breakwater"},
-    {"id":"e1","out":[55.00,57.90],"src":[55.00,57.90],"note":"Kuala Terengganu skyline across the water"},
-    {"id":"e2","out":[57.90,60.50],"src":[45.40,47.20],"note":"END: ocean, slow-mo"}
-  ]
+ "fps": 30,
+ "comment": "out = timeline seconds (narration clock), src = source seconds. Source takes: 0-5.7, 5.7-9.0, 9.0-23.6, 23.6-28.17, 28.17-57.93. Shots picked from the steadiest windows (measured frame-to-frame jitter); every shot stabilised with vidstab.",
+ "shots": [
+  {
+   "id": "h1",
+   "out": [
+    0.0,
+    2.7
+   ],
+   "src": [
+    42.6,
+    44.4
+   ],
+   "stab": "tripod",
+   "note": "HOOK glimpse: waves on the rocks (slow-mo)"
+  },
+  {
+   "id": "k1",
+   "out": [
+    2.7,
+    5.1
+   ],
+   "src": [
+    0.0,
+    2.4
+   ],
+   "stab": "walk",
+   "note": "KTCC Mall (recognition)"
+  },
+  {
+   "id": "k2",
+   "out": [
+    5.1,
+    7.0
+   ],
+   "src": [
+    3.4,
+    5.3
+   ],
+   "stab": "walk",
+   "note": "walkway"
+  },
+  {
+   "id": "k3",
+   "out": [
+    7.0,
+    9.3
+   ],
+   "src": [
+    6.0,
+    8.3
+   ],
+   "stab": "walk",
+   "note": "road out of KTCC"
+  },
+  {
+   "id": "r1",
+   "out": [
+    9.3,
+    12.0
+   ],
+   "src": [
+    9.4,
+    12.1
+   ],
+   "stab": "walk",
+   "note": "into the bushes (steadiest part, real speed)"
+  },
+  {
+   "id": "r2",
+   "out": [
+    12.0,
+    13.7
+   ],
+   "src": [
+    13.9,
+    15.6
+   ],
+   "stab": "walk",
+   "note": "between the rocks (heavily stabilised)"
+  },
+  {
+   "id": "r3",
+   "out": [
+    13.7,
+    16.2
+   ],
+   "src": [
+    16.6,
+    19.1
+   ],
+   "stab": "walk",
+   "note": "rocks open onto the sea wall"
+  },
+  {
+   "id": "b1",
+   "out": [
+    16.2,
+    19.7
+   ],
+   "src": [
+    23.7,
+    26.0
+   ],
+   "stab": "walk",
+   "note": "path along the benteng (slow-mo)"
+  },
+  {
+   "id": "s1",
+   "out": [
+    19.7,
+    24.2
+   ],
+   "src": [
+    20.0,
+    22.9
+   ],
+   "stab": "tripod",
+   "note": "surfers, tengkujuh swell (slow-mo)"
+  },
+  {
+   "id": "w1",
+   "out": [
+    24.2,
+    27.6
+   ],
+   "src": [
+    28.4,
+    30.4
+   ],
+   "stab": "walk",
+   "note": "onto the breakwater (slow-mo glide)"
+  },
+  {
+   "id": "w2",
+   "out": [
+    27.6,
+    31.9
+   ],
+   "src": [
+    34.9,
+    37.4
+   ],
+   "stab": "walk",
+   "note": "pier toward the end marker (slow-mo glide)"
+  },
+  {
+   "id": "d1",
+   "out": [
+    31.9,
+    35.3
+   ],
+   "src": [
+    31.4,
+    34.8
+   ],
+   "stab": "pan",
+   "note": "drawbridge pan (smoothed)"
+  },
+  {
+   "id": "d2",
+   "out": [
+    35.3,
+    38.6
+   ],
+   "src": [
+    37.4,
+    40.4
+   ],
+   "stab": "pan",
+   "note": "view over the rocks and sea"
+  },
+  {
+   "id": "f1",
+   "out": [
+    38.6,
+    40.5
+   ],
+   "src": [
+    30.4,
+    31.5
+   ],
+   "stab": "walk",
+   "note": "angler (ngail)"
+  },
+  {
+   "id": "f2",
+   "out": [
+    40.5,
+    42.4
+   ],
+   "src": [
+    26.0,
+    27.4
+   ],
+   "stab": "walk",
+   "note": "people sitting by the wall (lepak)"
+  },
+  {
+   "id": "c1",
+   "out": [
+    42.4,
+    49.7
+   ],
+   "src": [
+    42.5,
+    49.8
+   ],
+   "stab": "tripod",
+   "note": "CLIMAX: wind and waves, real time"
+  },
+  {
+   "id": "j1",
+   "out": [
+    49.7,
+    50.9
+   ],
+   "src": [
+    49.8,
+    51.0
+   ],
+   "stab": "tripod",
+   "note": "waves continue"
+  },
+  {
+   "id": "j2",
+   "out": [
+    50.9,
+    55.0
+   ],
+   "src": [
+    52.0,
+    55.0
+   ],
+   "stab": "walk",
+   "note": "looking back along the breakwater"
+  },
+  {
+   "id": "e1",
+   "out": [
+    55.0,
+    57.9
+   ],
+   "src": [
+    55.0,
+    57.9
+   ],
+   "stab": "tripod",
+   "note": "Kuala Terengganu skyline across the water"
+  },
+  {
+   "id": "e2",
+   "out": [
+    57.9,
+    60.5
+   ],
+   "src": [
+    45.4,
+    47.2
+   ],
+   "stab": "tripod",
+   "note": "END: ocean, slow-mo"
+  }
+ ]
 }

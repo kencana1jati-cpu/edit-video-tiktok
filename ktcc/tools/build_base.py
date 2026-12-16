@@ -30,12 +30,15 @@ def build(s):
     run(["ffmpeg","-hide_banner","-y","-ss",f"{t0}","-t",f"{b-a+2*pad}","-i",SRC,"-vf",TONEMAP,
          "-an","-c:v","libx264","-preset","fast","-crf","12",*TAGS,pre])
     f = []
-    if s.get("stab"):
-        trf = os.path.join(WORK, f"{s['id']}.trf")
-        run(["ffmpeg","-hide_banner","-y","-i",pre,"-vf",f"vidstabdetect=shakiness=8:accuracy=15:result={trf}","-f","null","-"])
-        f.append(f"vidstabtransform=input={trf}:smoothing=18:zoom=4:optzoom=0:interpol=bicubic")
-    else:
-        f.append("deshake=rx=32:ry=32,crop=iw*0.97:ih*0.97")  # gentle stabilisation
+    # every shot is stabilised: tripod = locked-off (static framing), walk = heavy smoothing
+    # of walking bob, pan = lighter smoothing that keeps the intended camera move
+    mode = s.get("stab", "walk"); trf = os.path.join(WORK, f"{s['id']}.trf")
+    det = "vidstabdetect=shakiness=10:accuracy=15:stepsize=6" + (":tripod=1" if mode == "tripod" else "")
+    run(["ffmpeg","-hide_banner","-y","-i",pre,"-vf",f"{det}:result={trf}","-f","null","-"])
+    smooth = {"walk": 40, "pan": 22}.get(mode, 0)
+    tr = (f"vidstabtransform=input={trf}:interpol=bicubic:optzoom=1:maxshift=56:maxangle=0.05:crop=black"
+          + (":tripod=1" if mode == "tripod" else f":smoothing={smooth}"))
+    f.append(tr)
     f.append(f"trim=start={lead}:duration={b-a},setpts=PTS-STARTPTS")
     f += [GRADE, SCALE]
     if speed < 0.97:
