@@ -8,3 +8,13 @@ tij100/renders/
 *.mp4
 *.mov
 !tij100/assets/audio/**
+# KTCC project: personal footage and derived media stay local
+ktcc/assets/clips/
+ktcc/assets/audio/
+ktcc/.work/
+ktcc/.hyperframes/
+ktcc/.transcode-cache/
+ktcc/renders/
+*.wav
+ktcc/captions_ms.srt
+ktcc/tools/transcript_words.json
