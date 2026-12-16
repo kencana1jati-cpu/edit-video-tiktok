@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cut, tone-map (iPhone HLG -> SDR BT.709), stabilise, re-time, grade and upscale
 every shot in tools/edl.json, then join them into one 1080x1920 picture track.
-Usage: python3 tools/build_base.py /path/src.mov out.mp4"""
+Usage: python3 tools/build_base.py /path/src.mov out.mp4 [only,these,ids]"""
 import json, os, subprocess, sys, math
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,12 +33,13 @@ def build(s):
     # every shot is stabilised: tripod = locked-off (static framing), walk = heavy smoothing
     # of walking bob, pan = lighter smoothing that keeps the intended camera move
     mode = s.get("stab", "walk"); trf = os.path.join(WORK, f"{s['id']}.trf")
-    det = "vidstabdetect=shakiness=10:accuracy=15:stepsize=6" + (":tripod=1" if mode == "tripod" else "")
-    run(["ffmpeg","-hide_banner","-y","-i",pre,"-vf",f"{det}:result={trf}","-f","null","-"])
-    smooth = {"walk": 40, "pan": 22}.get(mode, 0)
-    tr = (f"vidstabtransform=input={trf}:interpol=bicubic:optzoom=1:maxshift=56:maxangle=0.05:crop=black"
-          + (":tripod=1" if mode == "tripod" else f":smoothing={smooth}"))
-    f.append(tr)
+    if mode == "none":  # already steady in the source (locked-off sea shots): water motion fools the tracker
+        f.append("null")
+    else:
+      det = "vidstabdetect=shakiness=10:accuracy=15:stepsize=6" 
+      run(["ffmpeg","-hide_banner","-y","-i",pre,"-vf",f"{det}:result={trf}","-f","null","-"])
+      smooth = {"walk": 40, "pan": 22}[mode]
+      f.append(f"vidstabtransform=input={trf}:interpol=bicubic:optzoom=1:maxshift=56:maxangle=0.05:crop=black:smoothing={smooth}")
     f.append(f"trim=start={lead}:duration={b-a},setpts=PTS-STARTPTS")
     f += [GRADE, SCALE]
     if speed < 0.97:
@@ -58,8 +59,9 @@ def build(s):
              "-c:v","libx264","-preset","slow","-crf","14",*TAGS,tmp]); os.replace(tmp, dst)
     return s["id"], speed, n
 
+ONLY = set(sys.argv[3].split(',')) if len(sys.argv) > 3 else None
 with ThreadPoolExecutor(4) as ex:
-    for sid, sp, n in ex.map(build, edl["shots"]): print(f"{sid}: speed {sp:.2f}x, {n} frames", flush=True)
+    for sid, sp, n in ex.map(build, [s for s in edl['shots'] if not ONLY or s['id'] in ONLY]): print(f"{sid}: speed {sp:.2f}x, {n} frames", flush=True)
 lst = os.path.join(WORK, "concat.txt")
 open(lst, "w").write("".join(f"file '{os.path.abspath(os.path.join(WORK, s['id'] + '.mp4'))}'\n" for s in edl["shots"]))
 run(["ffmpeg","-hide_banner","-y","-f","concat","-safe","0","-i",lst,"-c:v","libx264","-preset","slow","-crf","14",

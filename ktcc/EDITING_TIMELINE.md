@@ -9,7 +9,7 @@ Picture was re-cut over it so each shot matches the words being said.
 | 0.00–2.70 | 42.4–44.2 (slow-mo) | waves on the breakwater rocks | "Sekmo pernah dok jalan tengah laut?" + hook text | Extraordinary glimpse |
 | 2.70–5.60 | 0.0–2.9 | KTCC Mall + title "KTCC Mall · Kuala Terengganu" | "Hari ni aku nak bawa sekmo…" | Recognition |
 | 5.60–9.80 | 3.6–8.9 | walkway, road out of KTCC | "mula-mula daripada KTCC tadi" | |
-| 9.80–13.70 | 9.1–15.7 (1.7× ramp, stabilised) | through the bushes | "celah-celah, celah rock ni" | dead time removed |
+| 9.30–13.70 | 9.4–12.1, 13.9–15.6 (real speed, stabilised) | through the bushes and rocks (steadiest windows only) | "celah-celah, celah rock ni" | dead time removed |
 | 13.70–16.70 | 15.7–18.7 (stabilised) | rocks open to the sea wall | "Bila masuk sahaja celah rock ni" | |
 | 16.70–19.70 | 23.7–26.0 | path along the benteng | "…jalan yang ada benteng ni" | |
 | 19.70–24.20 | 19.9–23.1 (slow-mo) | surfers, tengkujuh swell | "…main surfing musim-musim tengkujuh" | Natural tension |
@@ -33,3 +33,6 @@ tools/mix_audio.sh /path/src.mov .work/score_raw.wav <sfx-dir> assets/audio/mix.
 python3 tools/build_html.py
 npx hyperframes@0.10.40 render --quality delivery --sdr --fps 30 -o out.mp4
 ```
+
+## Revision 2 — stabilisation
+Shots re-picked from the steadiest windows (frame-to-frame jitter measured on the source); no speed-up on shaky footage; every walking shot stabilised with vidstab (smoothing 40, pans 22); sea/skyline shots left untouched because they were already steady. Exact timings: tools/edl.json.
