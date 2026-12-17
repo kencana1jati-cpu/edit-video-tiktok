@@ -15,7 +15,7 @@ def run(c):
     if r.returncode: raise SystemExit(" ".join(c)[:400] + "\n" + r.stderr[-3000:])
 
 # 1) CapCut mark: icon x40-83/y42-80 for the whole clip, wordmark x80-218 while t<3.3 (720p source coords).
-run(["ffmpeg","-hide_banner","-y","-i",SRC,"-filter_complex",
+if not os.path.exists(CLEAN): run(["ffmpeg","-hide_banner","-y","-i",SRC,"-filter_complex",
      "[0:v]format=yuv420p10le,split[b][p];"
      "[p]crop=280:130:0:0,format=yuv420p,"
      "delogo=x=36:y=36:w=52:h=48:enable='gte(t,3.3)',"

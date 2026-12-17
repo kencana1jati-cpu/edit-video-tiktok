@@ -31,10 +31,10 @@ for gi, g in enumerate(groups):
     ev.append(f"Dialogue: 1,{ts(s)},{ts(e)},Cap,,0,0,0,,{{\\fscx112\\fscy112\\t(0,110,\\fscx100\\fscy100)}}{txt}")
 ev += [  # titles: only facts from the narration / the event's official name
  f"Dialogue: 2,{ts(0.05)},{ts(2.40)},Hook,,0,0,0,,{{\\fscx108\\fscy108\\t(0,350,\\fscx100\\fscy100)\\fad(0,150)}}Pengakap{{\\c{Y}}} 100 tahun{{\\c{W}}}\\Ndi Terengganu!",
- f"Dialogue: 2,{ts(2.55)},{ts(7.75)},Tag,,0,0,0,,{{\\fad(200,250)}}TIJ100\\N{{\\fs38\\c{Y}}}Terengganu International Scout Jamboree",
- f"Dialogue: 2,{ts(12.30)},{ts(16.40)},Tag,,0,0,0,,{{\\fad(200,250)\\fs44}}Kem Pengakap\\N{{\\fs38\\c{Y}}}Tengku Muhammad Ismail",
+ f"Dialogue: 2,{ts(2.55)},{ts(7.75)},Tag,,0,0,0,,{{\\fad(200,250)}}TIJ100\\N{{\\fs46\\c{Y}}}Terengganu International\\NScout Jamboree",
+ f"Dialogue: 2,{ts(12.30)},{ts(16.40)},Tag,,0,0,0,,{{\\fad(200,250)\\fs64}}Kem Pengakap\\N{{\\fs48\\c{Y}}}Tengku Muhammad Ismail",
  f"Dialogue: 2,{ts(20.75)},{ts(27.35)},Chip,,0,0,0,,{{\\fad(120,200)}}Pameran  ·  Jualan  ·  Aktiviti",
- f"Dialogue: 2,{ts(38.10)},{ts(41.00)},Hook,,0,0,0,,{{\\fscx110\\fscy110\\t(0,300,\\fscx100\\fscy100)}}Jom ke{{\\c{Y}}} TIJ100{{\\c{W}}}!\\N{{\\fs44}}Hujung minggu ni.",
+ f"Dialogue: 2,{ts(38.10)},{ts(41.00)},Hook,,0,0,0,,{{\\fscx110\\fscy110\\t(0,300,\\fscx100\\fscy100)}}Jom ke{{\\c{Y}}} TIJ100{{\\c{W}}}!\\N{{\\fs56}}Hujung minggu ni.",
 ]
 head = f"""[Script Info]
 ScriptType: v4.00+
@@ -47,8 +47,8 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,Inter ExtraBold,66,{W},{W},&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,5,2,2,120,300,690,1
 Style: Hook,Inter Black,92,{W},{W},&H00000000,&H80000000,0,0,0,0,100,100,-1,0,1,6,3,8,120,192,330,1
-Style: Tag,Inter ExtraBold,64,{W},{W},&H00000000,&H80000000,0,0,0,0,100,100,1,0,1,5,2,7,120,192,330,1
-Style: Chip,Inter Bold,40,{W},{W},&H50181008,&H50181008,0,0,0,0,100,100,1,0,3,14,0,7,120,192,340,1
+Style: Tag,Inter Black,88,{W},{W},&H00000000,&H80000000,0,0,0,0,100,100,1,0,1,5,2,7,120,192,330,1
+Style: Chip,Inter ExtraBold,52,{W},{W},&H50181008,&H50181008,0,0,0,0,100,100,1,0,3,14,0,7,120,192,340,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
