@@ -22,3 +22,10 @@ jambori/.work/
 roomstay/.work/
 *.mkv
 scam_cikgu/.work/
+scam_doc/.work/
+scam_doc/assets/media/
+scam_doc/assets/img/
+scam_doc/.hyperframes/
+scam_doc/renders/
+scam_doc/node_modules/
+scam_doc/assets/fonts/
