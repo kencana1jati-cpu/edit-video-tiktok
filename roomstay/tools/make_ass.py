@@ -13,7 +13,7 @@ for s in json.load(open(tr))["segments"]:
         if t.startswith("-") and words: words[-1]["t"] += t; words[-1]["e"] = w["end"]; continue
         words.append({"t": t, "s": w["start"], "e": w["end"]})
 for w in words:  # position-matched ASR fixes (timing untouched)
-    if w["t"] == "saya" and 3.5 < w["s"] < 3.8: w["t"] = "Sekmo"        # Terengganu "sekmo"; ASR heard saya/setmu
+    if w["t"] == "saya" and 3.5 < w["s"] < 3.8: w["t"] = "Sekmu"        # Terengganu "sekmu" (confirmed by the creator); ASR heard saya/setmu
     if w["t"] == "di-end": w["t"] = "DM"                                   # "boleh DM kami" (ASR: "di-end")
     w["t"] = w["t"].replace("roomstay", "Roomstay")
 KEY = {"Terengganu", "Kencana", "Sejati", "Roomstay", "kedua", "dua", "bilik", "tinggi", "healing-healing",
