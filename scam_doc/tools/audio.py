@@ -105,6 +105,6 @@ fc = ("[0:a]aresample=48000,aformat=channel_layouts=mono,apad=whole_dur={d},aspl
       "[1:a]aformat=channel_layouts=mono[mu];[mu][sc]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=450[duck];"
       "[2:a]aformat=channel_layouts=mono[fx];"
       "[vo][duck][fx]amix=inputs=3:normalize=0:duration=first,atrim=0:{d},"
-      "loudnorm=I=-14:TP=-1.5:LRA=9,aformat=channel_layouts=stereo,aresample=48000[out]").format(d=DUR)
+      "loudnorm=I=-14:TP=-1.5:LRA=9,volume=1.3dB,aformat=channel_layouts=stereo,aresample=48000[out]").format(d=DUR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", M + "vo.wav", "-i", ".work/music.wav", "-i", ".work/fx.wav", "-filter_complex", fc, "-map", "[out]", "-c:a", "pcm_s16le", M + "mix.wav"], check=True)
 print("mix.wav written")

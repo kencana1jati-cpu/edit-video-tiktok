@@ -118,20 +118,20 @@ let iv = { x: 0, y: 0, s: 1, r: 0, torn: 0, o: 1 };
 const FULLCLIP = tornPts(16, 0, 901, true), TORNCLIP = tornPts(16, 2.4, 901);
 function faceXY(fx, fy, s, px = 540, py = 820, clamp = true) {
   let x = px - (540 + s * (fx * 1080 - 540)), y = py - (960 + s * (fy * 1920 - 960));
-  if (clamp) { x = Math.max(540 - 540 * s, Math.min(540 * s - 540, x)); y = Math.max(960 - 960 * s, Math.min(960 * s - 960, y)); }
+  // the torn mask stays on; full-screen states are zoomed (s >= 1.08) so its edge stays outside the frame
+  if (clamp) { const hx = 514 * s - 540, hy = 914 * s - 960; x = Math.max(-hx, Math.min(hx, x)); y = Math.max(-hy, Math.min(hy, y)); }
   return { x: f1(x), y: f1(y) };
 }
 function ivTo(t, dur, st, ease = "power3.inOut") {
   const n = Object.assign({}, iv, st);
   tl.push(`tl.fromTo("#ivWrap",{x:${iv.x},y:${iv.y},scale:${iv.s},rotation:${iv.r},opacity:${iv.o}},{x:${n.x},y:${n.y},scale:${n.s},rotation:${n.r},opacity:${n.o},duration:${dur},ease:"${ease}",immediateRender:false},${t});`);
   if (n.torn !== iv.torn) {
-    tl.push(`tl.fromTo("#ivClip",{clipPath:"${iv.torn ? TORNCLIP : FULLCLIP}"},{clipPath:"${n.torn ? TORNCLIP : FULLCLIP}",duration:${dur},ease:"${ease}",immediateRender:false},${t});`);
     tl.push(`tl.fromTo("#ivPaper",{opacity:${iv.torn}},{opacity:${n.torn},duration:${Math.min(dur, 0.35)},ease:"none",immediateRender:false},${t + (n.torn ? dur * 0.4 : 0)});`);
   }
   if (dur >= 0.3 && (Math.abs(n.s - iv.s) > 0.25 || n.torn !== iv.torn)) cues.push({ t, d: dur, k: "slide" });
   iv = n;
 }
-const FULL = (fx, fy, s = 1, py = 820) => ({ ...faceXY(fx, fy, s, 540, py), s, r: 0, torn: 0, o: 1 });
+const FULL = (fx, fy, s0 = 1.08, py = 820, s = Math.max(1.08, s0)) => ({ ...faceXY(fx, fy, s, 540, py), s, r: 0, torn: 0, o: 1 });
 const FRAME = (s, cx, cy, r) => ({ x: cx - 540, y: cy - 960, s, r, torn: 1, o: 1 });
 // ---------- cutout states ----------
 let cu = { x: 60, y: 1300, s: 1.9, o: 1 };
@@ -176,8 +176,8 @@ draw("gQ", [{ d: R("line", 0, 8, 270, 12, {}), c: RED, w: 6 }], { x: 640, y: 119
 
 // S2 11.18–23.37  at the booth: who and what
 camTo(11.0, 11.9, 1, 0);
-ivTo(11.1, 0.7, FULL(0.62, 0.6, 1.08, 760));
-ivTo(11.8, 3.4, FULL(0.66, 0.6, 1.18, 760), "none");
+ivTo(11.1, 0.7, FULL(0.62, 0.6, 1.1, 760));
+ivTo(11.8, 3.4, FULL(0.66, 0.6, 1.2, 760), "none");
 const z1 = Z(1, 0);
 panel("world", { x: z1.x + 110, y: z1.y + 330, w: 330, h: 430, src: "assets/media/ctx_crowd_sdr.mp4", poster: "assets/img/ctx_crowd_last.jpg", len: 2.6, rate: 0.5, t: 15.3, rot: -4, tape: 3, dx: -500, dy: 0 });
 panel("world", { x: z1.x + 130, y: z1.y + 800, w: 300, h: 380, src: "assets/media/ctx_stalls_sdr.mp4", poster: "assets/img/ctx_stalls_last.jpg", len: 3.0, rate: 0.5, t: 16.4, rot: 3, tape: -4 });
@@ -368,7 +368,7 @@ const html = `<!doctype html>
   #three{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;}
   #ivWrap{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 50%;filter:drop-shadow(0 22px 26px rgba(45,28,6,.5));}
   #ivPaper{position:absolute;inset:-44px;background:url(assets/img/card.jpg) center/cover;clip-path:${tornPts(16, 1.6, 77)};}
-  #ivClip{position:absolute;inset:0;overflow:hidden;clip-path:${FULLCLIP};}
+  #ivClip{position:absolute;inset:0;overflow:hidden;clip-path:${TORNCLIP};}
   #ivv{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;}
   #cutWrap{position:absolute;left:0;top:0;width:720px;height:1280px;transform-origin:0 0;filter:drop-shadow(10px 18px 14px rgba(45,28,6,.45));}
   #cutv{position:absolute;inset:0;width:720px;height:1280px;clip-path:inset(0 21% 0 0);}
