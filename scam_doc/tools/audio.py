@@ -30,10 +30,10 @@ def strokes_env(d, rate):  # pen-on-paper: bursts of strokes with tiny lifts
 def sfx(kind, d):
     d = max(0.12, min(d, 2.4)); n = int(d * SR); w = rng.standard_normal(n)
     if kind == "pen":
-        x = bp(w, 2200, 7000) * strokes_env(d, 9) + 0.3 * bp(w, 900, 2000) * strokes_env(d, 9); g = -31
+        x = bp(w, 2200, 7000) * strokes_env(d, 9) + 0.3 * bp(w, 900, 2000) * strokes_env(d, 9); g = -34
     elif kind == "pencil":
         crack = (rng.random(n) < 0.004) * rng.standard_normal(n) * 3
-        x = (bp(w, 3000, 9500) + bp(crack, 2000, 8000)) * strokes_env(d, 11); g = -31
+        x = (bp(w, 3000, 9500) + bp(crack, 2000, 8000)) * strokes_env(d, 11); g = -34
     elif kind == "marker":
         sq = np.sin(2 * np.pi * np.cumsum(1400 + 300 * np.sin(np.linspace(0, 9, n))) / SR) * 0.15
         x = (bp(w, 900, 3200) + sq) * strokes_env(d, 4.5); g = -28
@@ -69,7 +69,7 @@ def boom(g):
     n = int(2.2 * SR); t = np.arange(n) / SR
     s = (np.sin(2 * np.pi * 48 * t) + 0.5 * np.sin(2 * np.pi * 72 * t)) * np.exp(-t * 2.2) + lp(rng.standard_normal(n), 300) * np.exp(-t * 5) * 0.6
     return s / np.abs(s).max() * db(g)
-place(boom(-17), 0.0); place(boom(-18), 2.2); place(boom(-20), 77.4); place(boom(-19), 99.9)
+place(boom(-19), 0.0); place(boom(-21), 2.72); place(boom(-22), 77.95); place(boom(-19), 99.9)
 
 # ---------------- score ----------------
 t = np.arange(N) / SR
@@ -101,9 +101,9 @@ music = music / (np.sqrt(np.mean(music ** 2)) + 1e-9) * db(-27)
 wavfile.write(".work/music.wav", SR, music.astype(np.float32))
 wavfile.write(".work/fx.wav", SR, fx.astype(np.float32))
 # mix with ffmpeg: duck the music under the voice (sidechain), then normalise to -14 LUFS, TP -1.5
-fc = ("[0:a]aresample=48000,aformat=channel_layouts=mono,apad=whole_dur={d},asplit=2[vo][sc];"
+fc = ("[0:a]aresample=48000,aformat=channel_layouts=mono,apad=whole_dur={d},asplit=3[vo][sc][sc2];"
       "[1:a]aformat=channel_layouts=mono[mu];[mu][sc]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=450[duck];"
-      "[2:a]aformat=channel_layouts=mono[fx];"
+      "[2:a]aformat=channel_layouts=mono[fx0];[fx0][sc2]sidechaincompress=threshold=0.02:ratio=4:attack=15:release=300:makeup=1[fx];"
       "[vo][duck][fx]amix=inputs=3:normalize=0:duration=first,atrim=0:{d},"
       "loudnorm=I=-14:TP=-1.5:LRA=9,volume=1.3dB,aformat=channel_layouts=stereo,aresample=48000[out]").format(d=DUR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", M + "vo.wav", "-i", ".work/music.wav", "-i", ".work/fx.wav", "-filter_complex", fc, "-map", "[out]", "-c:a", "pcm_s16le", M + "mix.wav"], check=True)
