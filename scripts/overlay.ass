@@ -1,0 +1,62 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Montserrat Black,74,&H00D8D8D8,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,7,3,5,60,60,0,1
+Style: HookS,Montserrat ExtraBold,70,&H00D8D8D8,&H00FFFFFF,&H30101010,&H00000000,0,0,0,0,100,100,1,0,3,18,0,5,40,40,0,1
+Style: HookB,Montserrat Black,150,&H0000C8EB,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,1,9,5,5,40,40,0,1
+Style: Tag,Montserrat ExtraBold,50,&H00101010,&H00FFFFFF,&H00D8D8D8,&H00000000,0,0,0,0,100,100,2,0,3,14,0,5,40,40,0,1
+Style: Pill,Montserrat ExtraBold,54,&H00101010,&H00FFFFFF,&H0000C8EB,&H00000000,0,0,0,0,100,100,1,0,3,16,0,5,40,40,0,1
+Style: Label,Montserrat Black,64,&H0000C8EB,&H00FFFFFF,&H30101010,&H00000000,0,0,0,0,100,100,1,0,3,20,0,5,40,40,0,1
+Style: EndS,Montserrat ExtraBold,56,&H00D8D8D8,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,14,0,1,0,0,5,40,40,0,1
+Style: EndB,Montserrat Black,170,&H0000C8EB,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,2,0,1,6,6,5,20,20,0,1
+Style: EndLine,Montserrat Black,10,&H00D8D8D8,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: EndT,Montserrat Black,92,&H00D8D8D8,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,4,0,1,4,4,5,20,20,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.88,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}APAKAH PANDANGAN AWAK
+Dialogue: 0,0:00:01.88,0:00:03.92,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}TENTANG HAD UMUR {\c&H00C8EB&}MEDIA SOSIAL{\c&HD8D8D8&}
+Dialogue: 0,0:00:03.92,0:00:05.70,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}DINAIKKAN PADA {\c&H00C8EB&}16 TAHUN{\c&HD8D8D8&}?
+Dialogue: 0,0:00:06.02,0:00:07.68,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}BAGI SAYA, DINAIKKAN
+Dialogue: 0,0:00:07.68,0:00:09.12,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}KEPADA {\c&H00C8EB&}16 TAHUN{\c&HD8D8D8&} ITU
+Dialogue: 0,0:00:09.12,0:00:09.64,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}{\c&H00C8EB&}BAGUS{\c&HD8D8D8&} DAH,
+Dialogue: 0,0:00:09.64,0:00:10.46,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}TAPI KALAU BOLEH
+Dialogue: 0,0:00:10.46,0:00:11.98,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}START DARI AWAL PUN TAK APA
+Dialogue: 0,0:00:11.98,0:00:13.58,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}KIRA-KIRA DARI UMUR
+Dialogue: 0,0:00:13.58,0:00:15.56,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}{\c&H00C8EB&}13 TAHUN{\c&HD8D8D8&} PUN DAH BOLEH {\c&H00C8EB&}HADKAN{\c&HD8D8D8&}
+Dialogue: 0,0:00:15.56,0:00:16.84,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}BILA DAH UMUR {\c&H00C8EB&}18{\c&HD8D8D8&}
+Dialogue: 0,0:00:16.84,0:00:18.56,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}BARU SESUAILAH GUNA
+Dialogue: 0,0:00:18.56,0:00:20.18,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}SEBAB KITA TENGOK SEKARANG
+Dialogue: 0,0:00:20.18,0:00:22.60,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}DENGAN {\c&H00C8EB&}IKLAN-IKLAN{\c&HD8D8D8&}
+Dialogue: 0,0:00:22.60,0:00:24.62,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}YANG {\c&H00C8EB&}TAK BERMANFAAT{\c&HD8D8D8&}
+Dialogue: 0,0:00:24.70,0:00:26.52,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}MURID NI DIA TERLALU...
+Dialogue: 0,0:00:27.70,0:00:29.50,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}TERLALU {\c&H00C8EB&}TERIKUT-IKUT{\c&HD8D8D8&}
+Dialogue: 0,0:00:29.50,0:00:30.70,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}DENGAN {\c&H00C8EB&}TREND{\c&HD8D8D8&} SEKARANG
+Dialogue: 0,0:00:30.90,0:00:32.36,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}MEDIA SOSIAL NI DAH
+Dialogue: 0,0:00:32.36,0:00:34.28,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}TERLALU {\c&H00C8EB&}SEBATI{\c&HD8D8D8&} DENGAN MURID
+Dialogue: 0,0:00:34.40,0:00:35.78,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}JADI BAGI SAYA, KITA PERLU
+Dialogue: 0,0:00:35.78,0:00:37.94,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}{\c&H00C8EB&}HADKAN{\c&HD8D8D8&}
+Dialogue: 0,0:00:38.10,0:00:39.62,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}{\c&H00C8EB&}IBU BAPA{\c&HD8D8D8&} SENDIRI PUN KENA {\c&H00C8EB&}HADKAN{\c&HD8D8D8&}
+Dialogue: 0,0:00:39.62,0:00:41.24,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}PENGGUNAAN MEDIA SOSIAL ANAK-ANAK
+Dialogue: 0,0:00:41.34,0:00:42.70,Cap,,0,0,0,,{\an5\pos(540,1340)\fscx70\fscy70\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)}TAK ELOK UNTUK {\c&H00C8EB&}BUDAK-BUDAK{\c&HD8D8D8&}
+Dialogue: 1,0:00:00.00,0:00:05.70,HookS,,0,0,0,,{\an5\pos(540,250)\fad(150,200)}HAD UMUR MEDIA SOSIAL
+Dialogue: 1,0:00:00.25,0:00:05.70,HookB,,0,0,0,,{\an5\pos(540,385)\fad(0,200)\frz-3\fscx40\fscy40\t(0,180,\fscx112\fscy112)\t(180,280,\fscx100\fscy100)}16 TAHUN?
+Dialogue: 1,0:00:01.20,0:00:05.70,Tag,,0,0,0,,{\an5\pos(540,510)\fad(250,200)}SETUJU ATAU TIDAK?
+Dialogue: 1,0:00:13.58,0:00:24.62,Pill,,0,0,0,,{\an5\pos(540,250)\fad(0,250)\fscx60\fscy60\t(0,150,\fscx105\fscy105)\t(150,230,\fscx100\fscy100)}13 TAHUN  ·  MULA HADKAN
+Dialogue: 1,0:00:07.90,0:00:24.62,Pill,,0,0,0,,{\an5\pos(540,345)\fad(0,250)\fscx60\fscy60\t(0,150,\fscx105\fscy105)\t(150,230,\fscx100\fscy100)}16 TAHUN  ·  HAD UMUR
+Dialogue: 1,0:00:16.56,0:00:24.62,Pill,,0,0,0,,{\an5\pos(540,440)\fad(0,250)\fscx60\fscy60\t(0,150,\fscx105\fscy105)\t(150,230,\fscx100\fscy100)}18 TAHUN  ·  BOLEH GUNA
+Dialogue: 1,0:00:24.70,0:00:34.30,Label,,0,0,0,,{\an5\pos(540,260)\fad(200,150)}KENAPA PERLU DIHADKAN?
+Dialogue: 1,0:00:34.30,0:00:41.25,Label,,0,0,0,,{\an5\pos(540,260)\fad(150,200)}APA PERLU DIBUAT?
+Dialogue: 1,0:00:38.10,0:00:41.25,Pill,,0,0,0,,{\an5\pos(540,365)\fad(150,200)}PERANAN IBU BAPA
+Dialogue: 2,0:00:42.88,0:00:46.73,EndS,,0,0,0,,{\an5\pos(540,700)\fad(300,0)}KEMPEN
+Dialogue: 2,0:00:42.98,0:00:46.73,EndB,,0,0,0,,{\an5\pos(540,840)\fscx50\fscy50\t(0,250,\fscx106\fscy106)\t(250,350,\fscx100\fscy100)}INTERNET
+Dialogue: 2,0:00:43.13,0:00:46.73,EndB,,0,0,0,,{\an5\pos(540,1000)\fscx50\fscy50\t(0,250,\fscx106\fscy106)\t(250,350,\fscx100\fscy100)}SELAMAT
+Dialogue: 2,0:00:43.83,0:00:46.73,EndT,,0,0,0,,{\an5\pos(540,1200)\fad(300,0)\fscx80\fscy80\t(0,300,\fscx100\fscy100)}TANGGUNGJAWAB
+Dialogue: 2,0:00:44.03,0:00:46.73,EndT,,0,0,0,,{\an5\pos(540,1295)\fad(300,0)\fscx80\fscy80\t(0,300,\fscx100\fscy100)}SEMUA
+Dialogue: 2,0:00:44.73,0:00:46.73,Tag,,0,0,0,,{\an5\pos(540,1440)\fad(300,0)}#InternetSelamat
