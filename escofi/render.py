@@ -193,10 +193,6 @@ def frame(i):
     t=i/F+1e-5; k=next(j for j,s in enumerate(S) if s[0]<=t<s[1]); s=S[k]; im=shot(s,t); o=s[8]
     if 'xf' in o and t-s[0]<o['xf']:
         q=(t-s[0])/o['xf']; p=S[k-1]; im=cv2.addWeighted(shot(p,p[1]-1e-3),1-q,im,q,0)
-    hsv=cv2.cvtColor(im,cv2.COLOR_BGR2HSV); h,sa,v=[hsv[...,q].astype(np.float32) for q in range(3)]
-    w=np.clip((h-84)/6,0,1)*np.clip((114-h)/5,0,1)*np.clip((v-110)/60,0,1); w=cv2.GaussianBlur(w,(0,0),3)
-    hsv[...,1]=(sa*(.95-.62*w)).astype(np.uint8); im=cv2.cvtColor(hsv,cv2.COLOR_HSV2BGR)
-    im=cv2.LUT(im,LUT); im=(im*V).astype(np.uint8)
     if 'flash' in o:
         q=o['flash']*math.exp(-(t-s[0])/.07)
         if q>.02: im=cv2.addWeighted(im,1-q,np.full_like(im,255),q,0)
