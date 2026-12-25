@@ -1,0 +1,76 @@
+<!DOCTYPE html><meta charset=utf-8><style>
+@font-face{font-family:P;font-weight:500;src:url(fonts/poppins-latin-500-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/poppins-latin-700-normal.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:P;color:#1d1f27;background:repeating-linear-gradient(#faedca 0 38px,#f6e7bf 38px 40px)}
+#t{position:absolute;top:190px;width:1080px;text-align:center;font-size:68px;line-height:100px;font-weight:500}
+#t b{font-weight:700;padding:0 12px}.y{background:linear-gradient(transparent 18%,#ffd84d 18% 88%,transparent 88%)}.g{background:linear-gradient(transparent 18%,#86d991 18% 88%,transparent 88%)}
+#c{position:absolute;top:1370px;left:90px;width:860px;text-align:center}
+#c div{display:inline-block;background:#fff;border-radius:18px;padding:18px 24px;font-size:50px;line-height:72px;font-weight:700;box-shadow:0 4px 14px #0002}
+#c span{padding:2px 8px;border-radius:8px}#c .on{background:#ffd84d}
+svg{position:absolute;inset:0}text{font-family:P;font-weight:800;fill:#1d1f27;text-anchor:middle}
+</style><svg id=s width=1080 height=1920></svg><div id=t></div><div id=c></div><script>
+const K='stroke="#1d1f27" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"';
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-(1-cl(x))**3,pop=x=>{x=cl(x);return x==0?0:1+2.7*(x-1)**3+1.7*(x-1)**2};
+const at=(x,y,s,h,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${h}</g>`;
+const T=(x,y,z,s,f='#1d1f27')=>`<text x="${x}" y="${y}" font-size="${z}" style="fill:${f}">${s}</text>`;
+const L=d=>`<path d="${d}" fill="none" ${K}/>`;
+// origin = feet centre, about 430 tall
+function man(m,t,arm='down'){const b=Math.sin(t*5)*4;
+ const mouth={happy:L('M-28 -352Q0 -318 28 -352'),shock:`<ellipse cx="0" cy="-338" rx="15" ry="21" fill="#1d1f27"/>`,think:L('M-20 -338L22 -346'),sleep:L('M-14 -340H14')}[m];
+ const br=m=='shock'?L('M-38 -393L-18 -400M38 -393L18 -400'):'';
+ const arms={down:'M0 -255L-60 -165M0 -255L60 -165',up:'M0 -255L-85 -330M0 -255L85 -330',head:'M0 -255L-95 -270L-68 -345M0 -255L95 -270L68 -345',shrug:'M0 -255L-65 -205L-115 -260M0 -255L65 -205L115 -260'}[arm];
+ return `<g transform="translate(0 ${b})">${L(arms)}<rect x="-24" y="-275" width="48" height="140" rx="20" fill="#4c86d9" ${K}/>
+ <circle cx="0" cy="-365" r="74" fill="#fff" ${K}/><path d="M-72 -385Q-70 -455 0 -452Q72 -452 72 -385Q40 -425 10 -412Q-30 -400 -72 -385Z" fill="#1d1f27"/><circle cx="-25" cy="-370" r="8"/><circle cx="25" cy="-370" r="8"/>${br}${mouth}</g>${L('M-12 -138L-42 0M12 -138L42 0')}`}
+function train(){let w='';for(let i=0;i<4;i++)w+=`<rect x="${-285+i*125}" y="-165" width="90" height="70" rx="12" fill="#cfe8ff" ${K}/>`;
+ return `<path d="M-330 -200H190Q310 -190 345 -50Q345 -25 315 -25H-330Z" fill="#fff" ${K}/><path d="M-326 -75H335L340 -45Q335 -30 315 -30H-326Z" fill="#e23b3b"/>${w}<path d="M215 -165Q275 -150 300 -95H215Z" fill="#cfe8ff" ${K}/>
+ ${[-240,-130,130,240].map(x=>`<circle cx="${x}" cy="-14" r="22" fill="#555" ${K}/>`).join('')}`}
+const bus=()=>`<rect x="-170" y="-200" width="340" height="170" rx="26" fill="#ffc83d" ${K}/>${[-140,-40,60].map(x=>`<rect x="${x}" y="-170" width="78" height="65" rx="10" fill="#cfe8ff" ${K}/>`).join('')}<circle cx="-95" cy="-25" r="28" fill="#555" ${K}/><circle cx="95" cy="-25" r="28" fill="#555" ${K}/>`;
+const rail=y=>L(`M60 ${y}H1020`);
+const tag=(w,h,f)=>`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="30" fill="${f}" ${K}/>`;
+const sign=(s,f)=>`${L('M0 0V-150')}<g transform="translate(0 -205)">${tag(330,110,f)}${T(0,21,50,s,'#fff')}</g>`;
+
+const R=(x,y,w,h,f,r=12)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${K}/>`;
+const bag=()=>R(-50,-120,100,115,'#e2574c')+L('M-22 -122V-158H22V-122M-50 -65H50');
+const car=f=>`<path d="M-105 -35V-75L-65 -85L-38 -130H40L68 -85L105 -72V-35Z" fill="${f}" ${K}/><circle cx="-58" cy="-30" r="22" fill="#555" ${K}/><circle cx="58" cy="-30" r="22" fill="#555" ${K}/>`;
+function kl(){let o='';for(const[x,w,h,f]of[[-420,120,330,'#9db8ee'],[-280,110,450,'#4c86d9'],[180,130,400,'#4c86d9'],[330,110,300,'#9db8ee']]){o+=R(x,-h,w,h,f,4);for(let y=-h+45;y<-40;y+=55)o+=`<path d="M${x+22} ${y}H${x+w-22}" stroke="#fff" stroke-width="9"/>`}
+ for(const x of[-125,25])o+=`<path d="M${x} 0V-430L${x+25} -500L${x+50} -580L${x+75} -500L${x+100} -430V0Z" fill="#d5dde8" ${K}/>`+L(`M${x+8} -330H${x+92}M${x+8} -210H${x+92}`);return o+R(-28,-285,56,26,'#d5dde8',4)}
+const house=()=>`${L('M-130 0V-70M130 0V-70M0 0V-70')}${R(-160,-230,320,165,'#e0a566',6)}<path d="M-205 -220L0 -365L205 -220Z" fill="#b8503f" ${K}/>${R(-35,-180,70,115,'#7a4a2b',4)}${R(-125,-185,62,60,'#cfe8ff',4)}${R(65,-185,62,60,'#cfe8ff',4)}`;
+const palm=()=>L('M0 0Q25 -170 0 -330')+['M0 -330Q-90 -400 -140 -300','M0 -330Q90 -400 140 -300','M0 -330Q-60 -450 -130 -410','M0 -330Q60 -450 130 -410'].map(d=>`<path d="${d}" fill="none" stroke="#1d1f27" stroke-width="32" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#4fae62" stroke-width="16" stroke-linecap="round"/>`).join('');
+const bubble=(w,h,s,z)=>`<path d="M-40 ${h/2-6}L-75 ${h/2+60}L30 ${h/2-6}" fill="#fff" ${K}/>${tag(w,h,'#fff')}<path d="M-32 ${h/2-8}H22" stroke="#fff" stroke-width="12"/>${T(0,z*.35,z,s)}`;
+const nasi=()=>`<path d="M-85 0L-55 -100Q0 -150 55 -100L85 0Z" fill="#c99560" ${K}/>${L('M-68 -50H68M0 -122V0')}`;
+const phone=h=>R(-190,-330,380,660,'#1d1f27',50)+`<rect x="-165" y="-300" width="330" height="600" rx="28" fill="#fff"/>`+h;
+const down=(s,f)=>tag(400,250,'#fff')+T(0,-40,54,s)+`<path d="M-28 0H28V38H62L0 100L-62 38H-28Z" fill="${f}" ${K}/>`;
+const ground=L('M60 1240H1020');
+const D=(n,s)=>`<b class=y>Hari ${n}</b><br>${s}`;
+const SC=[
+{d:4.8,day:30,h:'Orang <b class=g>KL</b> pindah<br><b class=y>Kelantan 30 hari</b>',c:['Hari ke-30, dia kena pilih:','balik KL, atau duduk Kelantan terus?'],
+ r:t=>ground+at(270,1240,.62,kl())+at(815,1240,.95,house())+at(540,1240,1.15,man('shock',t,'head'))+at(660,1240,.9,bag())+at(255,610,1+.04*Math.sin(t*6),tag(340,170,'#4c86d9')+T(0,32,90,'KL?','#fff'),-4)+at(765,610,1-.04*Math.sin(t*6),tag(500,170,'#ffd84d')+T(0,28,78,'KELANTAN?'),4)},
+{d:6,day:1,h:D(1,'Selamat tinggal, jem!'),c:['Ali kerja KL, gaji RM3,000.','Penat jem, dia pindah Kota Bharu.'],
+ r:t=>t<2.9?ground+at(540,1130,1.02,kl())+[0,1,2,3].map(i=>at(170+i*245+Math.sin(t*9+i)*4,1250,1,car(['#ffd84d','#e2574c','#86d991','#fff'][i]))).join('')+(t>.6?at(250+(1-ease((t-.6)/.4))*-30,600,1,T(0,0,70,'PIN! PIN!','#d93a2b'),-8):'')
+ :ground+at(740,1240,1.15,house())+at(960,1240,1,palm())+at(120+ease((t-2.9)/1.3)*170,1240,1.1,man('happy',t,'up'))+at(265+ease((t-2.9)/1.3)*170,1240,.95,bag())+at(330,600,pop((t-3.3)/.4),tag(500,150,'#2f7d46')+T(0,24,66,'KOTA BHARU','#fff'),-3)},
+{d:4.6,day:3,h:D(3,'Cari rumah sewa'),c:['Dia tengok sewa rumah.','Eh, silap taip ke ni?'],
+ r:t=>ground+at(230,1240,1.15,man(t>2?'shock':'think',t,t>2?'head':'down'))+at(690,900,.95,phone(T(0,-235,42,'RUMAH SEWA')+at(0,60,.72,house())+T(0,125,40,'3 bilik')+at(0,215,pop((t-.8)/.4),tag(290,100,'#86d991')+T(0,18,48,'MURAH!'))))+at(660,490,pop((t-2.2)/.4),tag(620,130,'#ffd84d')+T(0,20,54,'Jauh beza dari KL!'),-3)},
+{d:6,day:7,h:D(7,'Ahad pagi...'),c:['Ahad pagi, dia nak bangun lambat.','Rupanya kat sini, Ahad hari kerja!'],
+ r:t=>{const w=t>3;let q='';['JUM','SAB','AHD'].forEach((x,i)=>{const off=i<2;q+=at(260+i*280,530,w?pop((t-3-i*.18)/.4):0,tag(240,200,off?'#86d991':'#ff7b6b')+T(0,-18,64,x)+T(0,58,48,off?'CUTI':'KERJA!'))});
+ return ground+q+R(180,1090,680,110,'#4c86d9',26)+L('M200 1200V1240M840 1200V1240M180 1010V1200')+R(205,1030,170,75,'#fff',26)
+ +(w?at(480,1130,.85,man('shock',t,'head')):`<g transform="translate(655 1040) rotate(-90)">${man('sleep',0)}</g>`+R(395,985,465,150,'#9db8ee',40)+[0,1,2].map(i=>at(330+i*70,900-i*75+Math.sin(t*3+i)*10,1,T(0,0,60+i*22,'Z'))).join(''))}},
+{d:6.6,day:14,h:D(14,'Beli nasi'),c:['Mak cik kedai tanya, “Nok gapo?”','Ali angguk je. Dapat tiga bungkus nasi!'],
+ r:t=>ground+at(750,1130,.95,man('happy',t).replace('#4c86d9','#d56bb0').replace(/<path d="M-72 -385Q[^>]*>/,'<path d="M-74 -365Q-80 -458 0 -458Q80 -458 74 -365Q95 -270 45 -270Q80 -340 48 -400Q0 -430 -48 -400Q-80 -340 -45 -270Q-95 -270 -74 -365Z" fill="#d56bb0" stroke="#1d1f27" stroke-width="7"/>'))
+ +R(500,1060,480,180,'#e0a566',8)+T(740,1172,58,'NASI KERABU')+at(220,1240,1.1,man(t>3.4?'shock':'happy',t,t>3.4?'shrug':'down'))
+ +at(690,560,pop((t-.6)/.4),bubble(470,170,'“Nok gapo?”',68))+(t>2.8&&t<3.9?at(250,660,pop((t-2.8)/.3),bubble(280,130,'Ya...',58)):'')+[0,1,2].map(i=>at(560+i*170,1056,pop((t-3.8-i*.45)/.35)*.88,nasi())).join('')},
+{d:6.2,day:20,h:D(20,'Tapi...'),c:['Duit masih banyak.','Tapi kerja baru, gaji ditawarkan lebih rendah.'],
+ r:t=>ground+at(540,1240,1.05,man(t>2?'think':'happy',t,t>2?'shrug':'up'))+at(285,600,pop((t-.2)/.4),down('Kos hidup','#86d991'),-3)+at(790,600,pop((t-2.4)/.4),down('Gaji','#ff7b6b'),3)},
+{d:7.6,day:30,h:'<b class=y>Hari 30</b><br>Bos KL telefon...',c:['Bos KL telefon: “Balik, saya naikkan gaji.”','Kalau kau jadi Ali, balik ke tak?'],
+ r:t=>ground+(t<4?at(270,1240,1.2,man('shock',t))+at(700,930,.92,phone(T(0,-215,34,'Panggilan masuk')+`<circle cx="0" cy="-70" r="85" fill="#9db8ee" ${K}/>`+T(0,-48,64,'BOS')+T(0,90,54,'Bos KL')+`<circle cx="-80" cy="205" r="45" fill="#ff7b6b" ${K}/><circle cx="80" cy="205" r="45" fill="#86d991" ${K}/>`),t<1.3?Math.sin(t*45)*3:0)+at(570,535,pop((t-1.3)/.4),tag(740,140,'#fff')+T(0,20,56,'“Saya naikkan gaji!”'),-2)
+ :at(540,1240,1.08,man('think',t,'shrug'))+at(280,600,pop((t-4.1)/.4),tag(420,210,'#4c86d9')+T(0,-10,62,'A','#fff')+T(0,65,56,'Balik KL','#fff'),-4)+at(795,600,pop((t-4.7)/.4),tag(440,210,'#ffd84d')+T(0,-10,62,'B')+T(0,62,44,'Duduk Kelantan'),4))}];
+const DUR=SC.reduce((a,s)=>a+s.d,0),W=c=>c.split(' ').length;
+function render(t){let i=0;while(i<SC.length-1&&t>=SC[i].d)t-=SC[i++].d;const q=SC[i];
+ const bar=i?`<rect x="140" y="150" width="800" height="22" rx="11" fill="#fff" stroke="#1d1f27" stroke-width="5"/><rect x="143" y="153" width="${794*q.day/30}" height="16" rx="8" fill="#ff7b6b"/>`:'';
+ s.innerHTML=bar+q.r(t)+`<text x="520" y="1305" font-size="26" style="font-weight:500;fill:#6b6350">Cerita rekaan untuk hiburan</text>`;
+ if(window.li!==i){document.getElementById('t').innerHTML=q.h;li=i}
+ const a=W(q.c[0]),tot=a+W(q.c[1]);let w=Math.min(tot-1,Math.floor(t/(q.d-.5)*tot)),k=0;if(w>=a){w-=a;k=1}
+ c.innerHTML='<div>'+q.c[k].split(' ').map((x,j)=>`<span class="${j==w?'on':''}">${x}</span>`).join(' ')+'</div>'}
+const c=document.getElementById('c'),s=document.getElementById('s');render(0);
+if(!location.search){const a=performance.now();(function f(){render((performance.now()-a)/1000%DUR);requestAnimationFrame(f)})()}
+</script>
