@@ -1,0 +1,56 @@
+<!DOCTYPE html><meta charset=utf-8><style>
+@font-face{font-family:P;font-weight:500;src:url(fonts/poppins-latin-500-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/poppins-latin-700-normal.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:P;color:#1d1f27;background:repeating-linear-gradient(#faedca 0 38px,#f6e7bf 38px 40px)}
+#t{position:absolute;top:190px;width:1080px;text-align:center;font-size:68px;line-height:100px;font-weight:500}
+#t b{font-weight:700;padding:0 12px}.y{background:linear-gradient(transparent 18%,#ffd84d 18% 88%,transparent 88%)}.g{background:linear-gradient(transparent 18%,#86d991 18% 88%,transparent 88%)}
+#c{position:absolute;top:1370px;left:90px;width:860px;text-align:center}
+#c div{display:inline-block;background:#fff;border-radius:18px;padding:18px 24px;font-size:50px;line-height:72px;font-weight:700;box-shadow:0 4px 14px #0002}
+#c span{padding:2px 8px;border-radius:8px}#c .on{background:#ffd84d}
+svg{position:absolute;inset:0}text{font-family:P;font-weight:800;fill:#1d1f27;text-anchor:middle}
+</style><svg id=s width=1080 height=1920></svg><div id=t></div><div id=c></div><script>
+const K='stroke="#1d1f27" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"';
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-(1-cl(x))**3,pop=x=>{x=cl(x);return x==0?0:1+2.7*(x-1)**3+1.7*(x-1)**2};
+const at=(x,y,s,h,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${h}</g>`;
+const T=(x,y,z,s,f='#1d1f27')=>`<text x="${x}" y="${y}" font-size="${z}" style="fill:${f}">${s}</text>`;
+const L=d=>`<path d="${d}" fill="none" ${K}/>`;
+// origin = feet centre, about 430 tall
+function man(m,t,arm='down'){const b=Math.sin(t*5)*4;
+ const mouth={happy:L('M-28 -352Q0 -318 28 -352'),shock:`<ellipse cx="0" cy="-338" rx="15" ry="21" fill="#1d1f27"/>`,think:L('M-20 -338L22 -346')}[m];
+ const br=m=='shock'?L('M-40 -410L-20 -418M40 -410L20 -418'):'';
+ const arms={down:'M0 -255L-60 -165M0 -255L60 -165',up:'M0 -255L-85 -330M0 -255L85 -330',head:'M0 -255L-95 -270L-68 -345M0 -255L95 -270L68 -345',shrug:'M0 -255L-65 -205L-115 -260M0 -255L65 -205L115 -260'}[arm];
+ return `<g transform="translate(0 ${b})">${L(arms)}<rect x="-24" y="-275" width="48" height="140" rx="20" fill="#4c86d9" ${K}/>
+ <circle cx="0" cy="-365" r="74" fill="#fff" ${K}/><circle cx="-25" cy="-378" r="8"/><circle cx="25" cy="-378" r="8"/>${br}${mouth}</g>${L('M-12 -138L-42 0M12 -138L42 0')}`}
+function train(){let w='';for(let i=0;i<4;i++)w+=`<rect x="${-285+i*125}" y="-165" width="90" height="70" rx="12" fill="#cfe8ff" ${K}/>`;
+ return `<path d="M-330 -200H190Q310 -190 345 -50Q345 -25 315 -25H-330Z" fill="#fff" ${K}/><path d="M-326 -75H335L340 -45Q335 -30 315 -30H-326Z" fill="#e23b3b"/>${w}<path d="M215 -165Q275 -150 300 -95H215Z" fill="#cfe8ff" ${K}/>
+ ${[-240,-130,130,240].map(x=>`<circle cx="${x}" cy="-14" r="22" fill="#555" ${K}/>`).join('')}`}
+const bus=()=>`<rect x="-170" y="-200" width="340" height="170" rx="26" fill="#ffc83d" ${K}/>${[-140,-40,60].map(x=>`<rect x="${x}" y="-170" width="78" height="65" rx="10" fill="#cfe8ff" ${K}/>`).join('')}<circle cx="-95" cy="-25" r="28" fill="#555" ${K}/><circle cx="95" cy="-25" r="28" fill="#555" ${K}/>`;
+const rail=y=>L(`M60 ${y}H1020`);
+const tag=(w,h,f)=>`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="30" fill="${f}" ${K}/>`;
+const sign=(s,f)=>`${L('M0 0V-150')}<g transform="translate(0 -205)">${tag(330,110,f)}${T(0,21,50,s,'#fff')}</g>`;
+const RTS='Naik <b class=y>RTS</b> hari-hari<br>',SC=[
+{d:4.2,h:RTS+'= <b class=g>RM836 sebulan?!</b>',c:['Kalau kau kerja Singapore,','naik RTS hari-hari, sebulan kena berapa?'],
+ r:t=>rail(1240)+at(690+ease(t/.8)*0-(1-ease(t/.8))*40,1240,.95,train())+at(210,1240,1.05,man('shock',t,'head'))+at(540,590,1+.035*Math.sin(t*6),tag(720,270,'#ffd84d')+T(0,62,180,'RM836'),-3)},
+{d:4,h:'Pergi: <b class=g>JB → Singapore</b>',c:['Pergi, RM9.','Murah kan?'],
+ r:t=>rail(1240)+at(230,960,1,sign('JB','#2f7d46'))+at(850,960,1,sign('Singapore','#c93434'))+at(180+ease(t/3.4)*560,1240,.7,train())+at(540,540,pop((t-.3)/.5),tag(500,240,'#86d991')+T(0,56,160,'RM9'),-3)},
+{d:5,h:'Balik: <b class=y>Singapore → JB</b>',c:['Tapi balik, sembilan dolar Singapore.','Lebih kurang RM29!'],
+ r:t=>rail(1240)+at(740,1240,.85,`<g transform="scale(-1 1)">${train()}</g>`)+at(230,1240,1.1,man(t>2.5?'shock':'think',t,t>2.5?'head':'down'))+at(680,540,pop((t-.4)/.5),tag(420,200,'#fff')+T(0,46,130,'S$9'))+at(680,810,pop((t-2.5)/.5),tag(600,220,'#ff7b6b')+T(0,52,145,'≈ RM29'),-3)},
+{d:4,h:'Kos <b class=y>sehari</b>',c:['Jadi sehari,','lebih kurang RM38.'],
+ r:t=>at(660,850,1,`<path d="M-290 -350H290V340L232 300L174 340L116 300L58 340L0 300L-58 340L-116 300L-174 340L-232 300L-290 340Z" fill="#fff" ${K}/>${T(0,-255,54,'RESIT RTS')}${L('M-230 -215H230')}`
+ +(t>.4?T(-120,-110,58,'Pergi')+T(145,-110,58,'RM9'):'')+(t>1?T(-120,-10,58,'Balik')+T(145,-10,58,'RM29'):'')+(t>1.7?L('M-230 45H230')+at(0,170,pop((t-1.7)/.4),T(0,0,120,'RM38','#d93a2b')):''))+at(190,1240,1.05,man(t>1.7?'shock':'think',t,'down'))},
+{d:5,h:'Kerja <b class=y>22 hari</b> sebulan',c:['Kerja dua puluh dua hari?','Lebih kurang RM836 sebulan!'],
+ r:t=>{const n=Math.min(22,Math.floor(t/2.4*22));let g='';for(let i=0;i<22;i++){const x=175+i%6*146,y=520+Math.floor(i/6)*120;g+=`<rect x="${x-60}" y="${y-48}" width="120" height="96" rx="14" fill="${i<n?'#ffd84d':'#fff'}" ${K}/>`+T(x,y+17,46,i+1)}
+ return g+at(540,1130,t>2.4?1+.18*(1-ease((t-2.4)/.4)):1,tag(720,250,t>2.4?'#ff7b6b':'#fff')+T(0,56,160,'RM'+n*38),-2)}},
+{d:4.6,h:'<b class=g>Bas</b> vs <b class=y>RTS</b>',c:['Bas jauh lebih murah.','Tapi RTS boleh jimat masa kau.'],
+ r:t=>L('M540 520V1250')+at(290,900,pop((t-.1)/.4)*1.1,bus())+at(790,900,pop((t-2.2)/.4)*.66,train())+(t>.7?at(290,1080,pop((t-.7)/.4),tag(390,130,'#86d991')+T(0,21,56,'Jimat duit')):'')+(t>2.8?at(790,1080,pop((t-2.8)/.4),tag(390,130,'#ffd84d')+T(0,21,56,'Jimat masa')):'')},
+{d:4.6,h:'<b class=y>Kalau kau</b>, pilih mana?',c:['Kalau kau, pilih jimat duit','atau jimat masa?'],
+ r:t=>at(540,1240,1.25,man('think',t,'shrug'))+at(270,630,pop((t-.4)/.4),tag(400,200,'#86d991')+T(0,-8,58,'A')+T(0,62,52,'Jimat duit'),-4)+at(810,630,pop((t-2.2)/.4),tag(400,200,'#ffd84d')+T(0,-8,58,'B')+T(0,62,52,'Jimat masa'),4)}];
+const DUR=SC.reduce((a,s)=>a+s.d,0),W=c=>c.split(' ').length;
+function render(t){let i=0;while(i<SC.length-1&&t>=SC[i].d)t-=SC[i++].d;const q=SC[i];s.innerHTML=q.r(t)+`<text x="520" y="1300" font-size="25" style="font-weight:500;fill:#6b6350">Tambang standard, diumum 22 Dis 2026 · S$1 ≈ RM3.22 (kadar berubah)</text>`;
+ if(window.li!==i){document.getElementById('t').innerHTML=q.h;li=i}
+ const tot=W(q.c[0])+W(q.c[1]);let w=Math.min(tot-1,Math.floor(t/(q.d-.5)*tot)),k=0;if(w>=W(q.c[0])){w-=W(q.c[0]);k=1}
+ c.innerHTML='<div>'+q.c[k].split(' ').map((x,j)=>`<span class="${j==w?'on':''}">${x}</span>`).join(' ')+'</div>'}
+const c=document.getElementById('c'),s=document.getElementById('s');render(0);
+if(!location.search){const a=performance.now();(function f(){render((performance.now()-a)/1000%DUR);requestAnimationFrame(f)})()}
+</script>
