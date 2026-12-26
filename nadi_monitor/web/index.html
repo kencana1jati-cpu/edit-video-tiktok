@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pemantauan NADI Terengganu</title>
+<style>
+:root{color-scheme:light dark;--g:light-dark(#d5dadd,#3a4246)}
+body{font:16px/1.5 system-ui,sans-serif;max-width:1000px;margin:auto;padding:16px}
+h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:2rem}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--g);vertical-align:top}
+.P1{color:light-dark(#b3261e,#ff8a80)}.P2{color:light-dark(#a34700,#ffb074)}.P3{color:light-dark(#7a5b00,#f2d16b)}
+pre{white-space:pre-wrap;border:1px solid var(--g);padding:12px}select,button{font:inherit;padding:6px}
+</style>
+<h1>Pemantauan NADI Terengganu</h1><p id="masa">Memuatkan…</p>
+<h2>Sumber data</h2><div class="w"><table id="sumber"></table></div>
+<h2>Status NADI</h2><div class="w"><table id="nadi"></table></div>
+<h2>Sungai: Waspada ke atas</h2><div class="w"><table id="sungai"></table></div>
+<h2>Amaran cuaca</h2><div class="w"><table id="cuaca"></table></div>
+<h2>PPS dibuka</h2><div class="w"><table id="pps"></table></div>
+<h2>Buletin</h2><button id="salin">Salin buletin</button><pre id="buletin"></pre>
+<script>
+const $=i=>document.getElementById(i);
+function jadual(id,kepala,baris,kosong){const t=$(id);t.replaceChildren();
+ if(!baris.length){t.insertRow().insertCell().textContent=kosong;return}
+ const h=t.insertRow();kepala.forEach(k=>{const c=document.createElement('th');c.textContent=k;h.append(c)});
+ baris.forEach(b=>{const r=t.insertRow();b.forEach(v=>{const c=r.insertCell();v instanceof Node?c.append(v):c.textContent=v??'–';if(/^P[123]$/.test(v))c.className=v})})}
+function lapor(id){const s=document.createElement('select');s.setAttribute('aria-label','Laporan staf');
+ ['Lapor…','selamat','air naik','air masuk','tutup'].forEach((x,i)=>s.add(new Option(x,i?x:'')));
+ s.onchange=async()=>{const r=await fetch('/api/lapor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,status:s.value})});
+ if(r.ok)muat();else alert('Laporan gagal disimpan')};return s}
+async function muat(){try{const r=await fetch('/api/status');if(!r.ok)throw Error(r.status);const d=await r.json();
+ $('masa').textContent='Semakan '+d.masa;
+ jadual('sumber',['Sumber','Status','Rekod','Ralat'],Object.entries(d.sumber).map(([k,s])=>[k,s.ok?'OK':'TIADA DATA',s.bilangan,s.ralat]),'Tiada sumber');
+ jadual('nadi',['Tahap','NADI','Daerah','Sebab','Data kurang','Laporan staf'],d.nadi.map(n=>[n.tahap,n.nama,n.daerah,n.sebab.join('; '),n.data_kurang.join(', '),lapor(n.id)]),'Senarai NADI kosong. Isi data/nadi.csv.');
+ jadual('sungai',['Tahap','Stesen','Daerah','Paras (m)','Masa'],d.sungai.map(s=>[s.tahap,s.nama,s.daerah,s.paras,s.masa]),d.sumber_ok.sungai?'Tiada bacaan sah pada Waspada ke atas':'Data sungai tidak dapat dicapai');
+ jadual('pps',['PPS','Daerah','Mangsa','Keluarga'],d.pps.map(p=>[p.nama,p.daerah,p.mangsa,p.keluarga]),d.sumber_ok.pps?'Tiada PPS direkod':'Tiada sumber PPS automatik; semak JKM/KPM/NADMA dan isi data/pps.csv');
+ jadual('cuaca',['Amaran','Hingga','Daerah'],d.cuaca.map(w=>[w.tajuk,w.tamat,w.daerah.length?w.daerah.join(', '):'laut sahaja']),d.sumber_ok.cuaca?'Tiada amaran untuk Terengganu':'Data cuaca tidak dapat dicapai');
+ $('buletin').textContent=d.buletin}catch(e){$('masa').textContent='GAGAL dikemas kini ('+e.message+'). Data di bawah mungkin lapuk.'}}
+$('salin').onclick=()=>navigator.clipboard.writeText($('buletin').textContent);
+muat();setInterval(muat,300000);
+</script></html>
