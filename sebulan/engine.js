@@ -85,6 +85,7 @@ const PR={train,palm:palmf,
  pangkah:()=>`<path d="M-130 -290L130 -40M130 -290L-130 -40" stroke="#d93a2b" stroke-width="42" stroke-linecap="round"/>`,
  naik:()=>F('M-55 0V-150H-120L0 -290L120 -150H55V0Z',R),turun:()=>F('M-55 -290V-140H-120L0 0L120 -140H55V-290Z',N),
  // jaring lapisan bumi untuk video lubang
+ terowongtengah:()=>PR.terowong().replace(/<g transform="translate\(0 [^)]*\)/,`<g transform="translate(0 ${-165+Math.sin(t*30)*6})`),
  terowong:()=>C(0,-200,200,'#63bf72')+C(0,-200,150,'#e0a566')+C(0,-200,75,R)+`<rect x="-24" y="-404" width="48" height="408" fill="#1d1f27"/>`+at(0,-200-Math.cos(t*1.5)*170,.16,man('shock','up'),0)};
 const P=(n,x,y=1240,s=1,o={})=>at(x,y,s*(o.a===undefined?1:pop(o.a)),PR[n](),o.r||0);
 const X=(x,y,s,a)=>at(x,y,s*pop(a),PR.pangkah());

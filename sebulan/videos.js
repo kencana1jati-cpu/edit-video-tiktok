@@ -146,7 +146,7 @@ const VIDEOS=[
 ['*Korek lubang*|tembus Bumi','Korek lubang dari Malaysia, tembus Bumi. | Keluar kat mana?',()=>P('lubang',680,1240,1.1)+M(230,'think','point')+G('Tembus mana?',540,600,{f:Y})],
 ['Jawapannya...','Bukan China. | Dekat Ecuador, Amerika Selatan!',()=>P('bumi',710,1240,1.1)+M(230,'shock','up')+G('ECUADOR!',540,590,{a:1,f:N})],
 ['Kalau *terjun*?','Kalau kau terjun, | makin lama makin laju.',()=>P('terowong',540,1210,1.35)+G('Laju!',870,600,{a:1,w:300,f:Y})],
-['Kat *tengah*','Kat tengah Bumi, | 28,000 kilometer sejam!',()=>count(0,28000,'',' km/j',1,1.4,R)+P('terowong',540,1220,1.08)],
+['Kat *tengah*','Kat tengah Bumi, | 28,000 kilometer sejam!',()=>count(0,28000,'',' km/j',1,1.4,R)+P('terowongtengah',540,1220,1.08)],
 ['Sampai *sana*','42 minit, kau sampai sebelah sana. | Lagi cepat dari jem KL.',()=>count(0,42,'',' minit',0,1.3,N)+M(250,'happy','up')+P('lubang',700)],
 ['Tapi *cepat pegang*!','Tapi cepat pegang tepi. | Kalau tak, kau jatuh balik ke Malaysia!',()=>P('terowong',540,1210,1.35)+G('Aaaaa!',870,600,{a:1,w:300})]]},
 {id:'22-rumah',nota:'Contoh: 90% pinjaman, 4% setahun, 35 tahun',cap:'Beli atau sewa? #rumah #hartanah',s:[
