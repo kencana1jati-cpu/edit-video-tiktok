@@ -13,7 +13,7 @@ const start=a=>{const i=Math.floor(a),n=ps.length-1;return ps[Math.min(i,n)]+(a-
 const pop=a=>{if(a<=0&&first)return 1;const s=start(a)+.08;EV.add(s.toFixed(2));return popf((t-s)/.35)};
 const on=a=>t>=start(a);
 // --- papan teks yang muat sendiri
-const wd=s=>[...String(s)].reduce((a,c)=>a+('iljI.,!|\'“”:'.includes(c)?.34:c==' '?.3:'mwMW'.includes(c)?.95:/[A-Z0-9$?≈+]/.test(c)?.72:.62),0);
+const wd=s=>[...String(s)].reduce((a,c)=>a+('iljI.,|\':'.includes(c)?.36:'!“”'.includes(c)?.52:c==' '?.3:'mwMW'.includes(c)?.95:/[A-Z0-9$?≈+]/.test(c)?.72:.62),0);
 function G(s,x,y,{a=0,f=W,z=110,w=760,r=0,c}={}){const ls=String(s).split('|'),m=Math.max(...ls.map(wd));z=Math.min(z,(w-70)/m);const W2=m*z+70,H=ls.length*z*1.12+56;
  return at(x,y,pop(a),`<rect x="${-W2/2}" y="${-H/2}" width="${W2}" height="${H}" rx="28" fill="${f}" ${K}/>`+ls.map((l,i)=>T(0,(i-(ls.length-1)/2)*z*1.12+z*.36,z,l,c||(f==B?'#fff':undefined))).join(''),r)}
 const AB=(a,b,o=0)=>G('A|'+a,275,600,{a:o,f:B,w:430,z:62,r:-4})+G('B|'+b,800,600,{a:o+.5,f:Y,w:430,z:62,r:4});
@@ -65,7 +65,7 @@ const PR={train,palm:palmf,
  nyamuk:()=>at(0,-160+Math.sin(t*22)*7,1.25,`<ellipse cx="-50" cy="-62" rx="24" ry="68" fill="#e8f3ff" ${K} transform="rotate(-35 -50 -62)"/><ellipse cx="35" cy="-66" rx="24" ry="68" fill="#e8f3ff" ${K} transform="rotate(30 35 -66)"/><ellipse cx="0" cy="0" rx="85" ry="24" fill="#555" ${K}/>`+C(-98,-6,27,'#555')+L('M-120 8L-172 58M-45 20L-70 85M0 24L5 92M45 20L78 85')),
  katak:()=>`<ellipse cx="0" cy="-75" rx="130" ry="72" fill="#63bf72" ${K}/>`+C(-60,-155,36,'#63bf72')+C(60,-155,36,'#63bf72')+`<circle cx="-60" cy="-158" r="13"/><circle cx="60" cy="-158" r="13"/>`+L('M-60 -85Q0 -45 60 -85'),
  tingkap:()=>Q(-150,-420,300,400,'#e6e9ef',120)+Q(-110,-380,220,320,'#8cc8f5',90)+F('M-85 -190Q-60 -240 -20 -210Q20 -250 50 -200Q90 -200 80 -165H-85Z',W)+`<circle cx="0" cy="-92" r="9" fill="#1d1f27"/>`,
- lapis:()=>[[-130,'LUAR',B],[0,'TENGAH',Y],[130,'DALAM',N]].map(([x,s,f])=>Q(x-28,-360,56,300,f,14)+T(x,-15,32,s)).join('')+C(0,-120,9,'#1d1f27'),
+ lapis:()=>[[-130,'LUAR',B],[0,'TENGAH',Y],[130,'DALAM',N]].map(([x,s,f])=>Q(x-28,-360,56,300,f,14)+T(x,-15,26,s)).join('')+C(0,-120,9,'#1d1f27'),
  kapal:()=>F('M-230 -130Q-200 -190 -100 -190H120Q220 -180 235 -130Q220 -90 120 -90H-180Z',W)+F('M-215 -160L-250 -270H-190L-130 -190Z',R)+F('M-20 -120L-90 -10H-30L70 -120Z','#9db8ee')+[0,1,2,3,4].map(i=>C(-80+i*48,-152,10,SKY)).join(''),
  lif:()=>L('M0 -520V-380')+Q(-140,-380,280,380,'#cdd3dc',8)+Q(-112,-330,108,322,W,4)+Q(4,-330,108,322,W,4)+Q(-45,-370,90,32,'#1d1f27',6),
  lubang:()=>`<ellipse cx="0" cy="-35" rx="200" ry="48" fill="#1d1f27"/>`+L('M-215 -30Q-230 -75 -165 -80M215 -30Q230 -75 165 -80'),

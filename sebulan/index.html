@@ -10,17 +10,18 @@ body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:P;color:#1d
 #c span{padding:2px 8px;border-radius:8px}#c .on{background:#ffd84d}
 svg{position:absolute;inset:0}text{font-family:P;font-weight:800;text-anchor:middle}
 </style><svg id=s width=1080 height=1920></svg><div id=t></div><div id=c></div>
-<script src=engine.js></script><script src=videos.js></script><script>
+<script src=engine.js></script><script src=videos.js></script><script src=masa.js></script><script>
 const BG={krim:['#faedca','#f6e7bf'],biru:['#e0ecfa','#d5e4f5'],ungu:['#e6dff8','#dcd3f3'],hijau:['#e0f3e2','#d3ebd6']};
 const $=i=>document.getElementById(i),mark=s=>s.replace(/\*(.+?)\*/g,'<b class=y>$1</b>').replace(/_(.+?)_/g,'<b class=g>$1</b>').replace(/\|/g,'<br>');
 let V,SC,DUR,last;
 // timing: pilihan, senarai masa mula [babak][bahagian] daripada rakaman suara
 function load(id){V=VIDEOS.find(v=>v.id===id);last=-1;const[b1,b2]=BG[V.bg||'krim'];document.body.style.setProperty('--b1',b1);document.body.style.setProperty('--b2',b2);
+ const MS=window.MASA&&MASA[id];if(MS){let n=0;SC=V.s.map(([h,cap,draw])=>{const c=cap.split('|').map(x=>x.trim()),wt=c.map(x=>x.split(/\s+/).map(w=>{const a=MS.w[n];n+=W_(sebut(w));return a}));return{h:mark(h),c,wt,draw}});SC.forEach((q,i)=>{q.t0=i?q.wt[0][0]-.12:0});SC.forEach((q,i)=>{q.d=(SC[i+1]?SC[i+1].t0:MS.d)-q.t0;q.wt=q.wt.map(a=>a.map(x=>x-q.t0));q.p=q.wt.map((a,k)=>k?a[0]-.08:0)});return DUR=MS.d}
  let T0=0;SC=V.s.map(([h,cap,draw],i)=>{const c=cap.split('|').map(x=>x.trim());let q=0;const p=c.map(x=>{const a=q;q+=W_(sebut(x))/2.55+.3;return a});const d=q+(i==V.s.length-1?1.1:.2),o={h:mark(h),c,p,d,draw,t0:T0};T0+=d;return o});DUR=T0;return DUR}
 function render(g){let i=SC.length-1;while(i&&g<SC[i].t0)i--;const q=SC[i];t=g-q.t0;ps=q.p;first=!i;EV.clear();
  $('s').innerHTML=ground()+q.draw()+(V.nota?`<text x="520" y="1302" font-size="26" style="font-weight:500;fill:#6b6350">${V.nota}</text>`:'');
  if(last!==i){$('t').innerHTML=q.h;last=i}
- let k=q.p.length-1;while(k&&t<q.p[k])k--;const w=q.c[k].split(/\s+/),e=(q.p[k+1]??q.d-.3)-.15,sp=w.map(x=>W_(sebut(x))),sum=sp.reduce((a,b)=>a+b);let u=cl((t-q.p[k])/(e-q.p[k]))*sum,j=0;while(j<w.length-1&&u>=sp[j])u-=sp[j++];
+ let k=q.p.length-1;while(k&&t<q.p[k])k--;const w=q.c[k].split(/\s+/),e=(q.p[k+1]??q.d-.3)-.15,sp=w.map(x=>W_(sebut(x))),sum=sp.reduce((a,b)=>a+b);let u=cl((t-q.p[k])/(e-q.p[k]))*sum,j=0;if(q.wt){j=0;while(j<w.length-1&&t>=q.wt[k][j+1])j++}else while(j<w.length-1&&u>=sp[j])u-=sp[j++];
  $('c').innerHTML='<div>'+w.map((x,m)=>`<span class="${m==j?'on':''}">${x}</span>`).join(' ')+'</div>';
  return [...EV].map(x=>+x+q.t0)}
 if(!location.search.includes('r')){load(new URLSearchParams(location.search).get('v')||VIDEOS[0].id);const a=performance.now();(function f(){render((performance.now()-a)/1000%DUR);requestAnimationFrame(f)})()}
