@@ -1,55 +1,56 @@
 """Bina video promosi TikTok rumah sewa. Letak IMG_7473.MOV & IMG_7475.MOV dalam raw/, kemudian:
   python3 build.py         -> HDR (HLG BT.2020 10-bit, macam fail iPhone asal)
   python3 build.py --sdr   -> SDR (sandaran)
+  tambah --ijam untuk suara lelaki (asal: Kasih, wanita)
 Perlu: ffmpeg (libx265, vidstab), numpy, opencv-python-headless"""
 import json, subprocess, wave, os, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 HDR='--sdr' not in sys.argv
-os.chdir(os.path.dirname(os.path.abspath(__file__))); os.makedirs('work', exist_ok=True)
+VOICE='ijam' if '--ijam' in sys.argv else 'kasih'
+os_work=f'work_{VOICE}'
+os.chdir(os.path.dirname(os.path.abspath(__file__))); os.makedirs(os_work, exist_ok=True)
 FPS=30; A,B='7473','7475'; SR=44100
-TEMPO=1.08; GAP=0.12          # kelajuan suara, jeda antara baris
-FIX={'Uniza':'UniSZA','U-M-T,':'UMT,'}
+FIX={'Uniza':'UniSZA'}
 
-# ---------- suara & masa setiap perkataan ----------
-lines=[]; t=0.1
-for i in range(8):
-    al=json.load(open(f'vo/line_{i}.json'))
-    words=[]; cur=''; s=None
-    for c,a,b in zip(al['characters'],al['character_start_times_seconds'],al['character_end_times_seconds']):
-        if c.isspace():
-            if cur: words.append((cur,s,e)); cur=''; s=None
-        else:
-            if s is None: s=a
-            cur+=c; e=b
-    if cur: words.append((cur,s,e))
-    words=[(FIX.get(w,w),t+a/TEMPO,t+b/TEMPO) for w,a,b in words]
-    lines.append((t,words)); t=words[-1][2]+GAP
+# ---------- suara (sekali rakam, tak diubah kelajuan) & masa setiap perkataan ----------
+T0=0.1; al=json.load(open(f'vo/{VOICE}.json')); words=[]; cur=''; s=None
+for c,a,b in zip(al['characters'],al['character_start_times_seconds'],al['character_end_times_seconds']):
+    if c.isspace():
+        if cur: words.append((FIX.get(cur,cur),T0+s,T0+e)); cur=''; s=None
+    else:
+        if s is None: s=a
+        cur+=c; e=b
+if cur: words.append((FIX.get(cur,cur),T0+s,T0+e))
+lines=[]; k=0
+for l in json.load(open('vo/lines.json')):
+    n=len(l.split()); lines.append((words[k][1] if k else 0,words[k:k+n])); k+=n
+t=words[-1][2]
 END=t+1.3
 def at(l,word): return next(w[1] for w in lines[l][1] if w[0].lower().startswith(word))
 L=[l[0] for l in lines]
 
-# ---------- senarai shot: (mula di timeline, klip, mula di sumber, kelajuan) ----------
-r=lines[2][1]; d2=(L[3]-L[2])/4; h=(L[2]-L[1])/3; d6=(L[7]-L[6])/3
-shots=[(0,A,24.45,1.05),(at(0,'umt')-.1,B,6.1,1),
- (L[1],A,59.8,1.2),(L[1]+h,A,51.2,1.2),(L[1]+2*h,A,64.4,1.2),
- *[(L[2]+k*d2,A,s,1.1) for k,s in enumerate((6.3,14.3,24.7,40.8))],
- (L[3],A,21.0,.85),(at(3,'laptop')-.1,A,7.2,.75),
- (L[4],B,17.05,.55),(at(4,'meja')-.25,A,45.0,.9),(at(4,'masak')-.4,A,59.7,1),
- (at(4,'blender')-.1,A,50.9,1),(at(4,'rice')-.1,A,52.9,.9),
- (L[5],A,63.6,1.1),
- (L[6],A,76.1,.8),(L[6]+d6,A,81.2,.9),(L[6]+2*d6,A,85.4,1),
- (L[7],A,7.0,.6)]
+# ---------- senarai shot: (mula di timeline, klip, sumber mula, sumber tamat) ----------
+d2=(L[3]-L[2])/4; h=(L[2]-L[1])/3; d6=(L[7]-L[6])/3
+shots=[(0,A,24.4,26.4),(at(0,'umt')-.1,B,5.6,8.4),
+ (L[1],A,59.7,60.7),(L[1]+h,A,51.2,52.2),(L[1]+2*h,A,64.4,65.4),
+ *[(L[2]+k*d2,A,*r) for k,r in enumerate(((5.9,9.0),(14.2,15.9),(24.5,26.5),(40.7,42.6)))],
+ (L[3],A,20.8,22.9),(at(3,'laptop')-.1,A,7.0,9.2),
+ (L[4],B,16.7,18.2),(at(4,'meja')-.25,A,44.9,46.7),(at(4,'masak')-.4,A,59.5,61.7),
+ (at(4,'blender')-.1,A,50.6,52.3),(at(4,'rice')-.1,A,52.6,54.2),
+ (L[5],A,63.4,66.6),
+ (L[6],A,76.0,77.9),(L[6]+d6,A,80.9,82.9),(L[6]+2*d6,A,85.2,87.6),
+ (L[7],A,6.9,9.5)]
 SH=[]
 for i,s in enumerate(shots):
     f0=round(s[0]*FPS); f1=round((shots[i+1][0] if i+1<len(shots) else END)*FPS)
-    assert f1>f0,(i,s); SH.append((i,f1-f0,*s[1:]))
+    assert f1>f0,(i,s); SH.append((i,f1-f0,s[1],s[2],round(min((s[3]-s[2])*FPS/(f1-f0),1.15),3)))
 TM="zscale=t=linear:npl=230,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
 def run(c): 
     p=subprocess.run(c,capture_output=True,text=True)
     if p.returncode: raise SystemExit(' '.join(c)+p.stderr[-1500:])
 def shot(x):
-    i,n,src,ss,sp=x; o=f'work/s{i:02d}'; key=repr(x)
+    i,n,src,ss,sp=x; o=f'{os_work}/s{i:02d}'; key=repr(x)
     if os.path.exists(o+'.key') and open(o+'.key').read()==key: return   # guna semula shot yang tak berubah
     last=i==len(SH)-1
     base=['ffmpeg','-v','error','-y','-ss',str(ss),'-t',str(n/FPS*sp+.15),'-i',f'raw/IMG_{src}.MOV','-map','0:v:0','-an']
@@ -64,7 +65,7 @@ def shot(x):
 # HDR: penstabilan + zoom dalam 16-bit, tanpa tonemap
 def shot_hdr(x):
     import cv2; cv2.setNumThreads(1)
-    i,n,src,ss,sp=x; o=f'work/h{i:02d}'; key=repr(x); last=i==len(SH)-1
+    i,n,src,ss,sp=x; o=f'{os_work}/h{i:02d}'; key=repr(x); last=i==len(SH)-1
     if os.path.exists(o+'.key') and open(o+'.key').read()==key: return
     inp=['ffmpeg','-v','error','-ss',str(ss),'-t',str(n/FPS*sp+.15),'-i',f'raw/IMG_{src}.MOV','-map','0:v:0','-an']
     tm=f'setpts=(PTS-STARTPTS)/{sp},fps={FPS},tpad=stop_mode=clone:stop_duration=2'
@@ -133,7 +134,7 @@ for k,x in enumerate(('TANDAS + MANDI','BILIK MANDI','TANDAS')): add(L[6]+k*d6,L
 def pop(d,y): return '{\\an5\\pos(540,%d)\\alpha&HFF&\\t(%d,%d,\\alpha&H00&)\\fscx80\\fscy80\\t(%d,%d,\\fscx100\\fscy100)}'%(y,d,d+120,d,d+160)
 for d,y,st,x in ((0,560,'Big','4 BILIK • 8 KATIL'),(200,700,'List','Dapur lengkap + mesin basuh'),(350,785,'List','3 bilik air / tandas'),(500,870,'List','Untuk pelajar UniSZA & UMT'),(800,1060,'CTA','MESEJ SEKARANG'),(1100,1190,'List','Sebelum orang lain ambil!')):
     add(L[7],END,st,pop(d,y)+x,2)
-open('work/cap.ass','w').write("""[Script Info]
+open(os_work+'/cap.ass','w').write("""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
@@ -150,10 +151,10 @@ Style: CTA,Inter Black,84,&H141414,&H141414,&H00E1FF,&H00E1FF,0,0,0,0,100,100,0,
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """+'\n'.join(ev)+'\n')
 if HDR:
-    a=open('work/cap.ass').read()
+    a=open(os_work+'/cap.ass').read()
     for old in ('FFFFFF','00E1FF','141414'):
         b,g,r_=(int(old[q:q+2],16) for q in (0,2,4)); R_,G_,B_=hlg((r_,g,b)); a=a.replace(old,f'<{B_:02X}{G_:02X}{R_:02X}>')
-    open('work/cap.ass','w').write(a.replace('<','').replace('>',''))
+    open(os_work+'/cap.ass','w').write(a.replace('<','').replace('>',''))
 
 # ---------- muzik asli (disintesis, bebas hak cipta) ----------
 def music():
@@ -179,22 +180,20 @@ def music():
             xx=np.arange(int(4*bt*SR))/SR; pad=sum(np.sin(2*np.pi*m(n-12)*xx)+np.sin(2*np.pi*m(n-12)*1.004*xx) for n in c)
             put(pad*np.minimum(xx*4,1)*np.minimum((xx[-1]-xx)*8,1),s,.018)
     out=out[:N]; out[-int(.7*SR):]*=np.linspace(1,0,int(.7*SR)); out/=abs(out).max()*1.1
-    w=wave.open('work/music.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype('<i2').tobytes()); w.close()
+    w=wave.open(os_work+'/music.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype('<i2').tobytes()); w.close()
 
 if __name__=='__main__':
     music()
     with ThreadPoolExecutor(4) as ex: list(ex.map(shot_hdr if HDR else shot,SH))
-    open('work/list.txt','w').write(''.join(f"file '{'h' if HDR else 's'}{i:02d}.mp4'\n" for i in range(len(SH))))
+    open(os_work+'/list.txt','w').write(''.join(f"file '{'h' if HDR else 's'}{i:02d}.mp4'\n" for i in range(len(SH))))
     if HDR:
-        OUT='output/promo_rumah_sewa_HDR.mp4'
+        OUT=f'output/promo_rumah_sewa_{VOICE}_HDR.mp4'
         VENC=['-c:v','libx265','-crf','18','-preset','fast','-tag:v','hvc1',*TAGS,'-x265-params','log-level=error:colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc:range=limited:repeat-headers=1']
     else:
-        OUT='output/promo_rumah_sewa_SDR.mp4'
+        OUT=f'output/promo_rumah_sewa_{VOICE}_SDR.mp4'
         VENC=['-c:v','libx264','-crf','19','-preset','medium','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709']
-    cmd=['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','work/list.txt','-i','work/music.wav']
-    fc='[0:v]scale=in_color_matrix=bt2020:in_range=tv,format=gbrp10le,ass=work/cap.ass,scale=out_color_matrix=bt2020:out_range=tv,format=yuv420p10le[v];' if HDR else '[0:v]ass=work/cap.ass[v];'
-    for i in range(8):
-        cmd+=['-i',f'vo/line_{i}.mp3']; fc+=f'[{i+2}:a]atempo={TEMPO},adelay={int(L[i]*1000)}:all=1[a{i}];'
-    fc+=''.join(f'[a{i}]' for i in range(8))+f'amix=8:normalize=0,apad=whole_dur={END},asplit[vo][sc];[1:a]volume=0.5[mm];[mm][sc]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=250[m];[vo][m]amix=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]'
+    cmd=['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',os_work+'/list.txt','-i',os_work+'/music.wav']
+    fc='[0:v]scale=in_color_matrix=bt2020:in_range=tv,format=gbrp10le,ass='+os_work+'/cap.ass,scale=out_color_matrix=bt2020:out_range=tv,format=yuv420p10le[v];' if HDR else '[0:v]ass='+os_work+'/cap.ass[v];'
+    cmd+=['-i',f'vo/{VOICE}.mp3']; fc+=f'[2:a]highpass=f=70,adelay={int(T0*1000)}:all=1,apad=whole_dur={END},asplit[vo][sc];[1:a]volume=0.5[mm];[mm][sc]sidechaincompress=threshold=0.03:ratio=5:attack=15:release=250[m];[vo][m]amix=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]'
     run(cmd+['-filter_complex',fc,'-map','[v]','-map','[a]','-t',f'{sum(s[1] for s in SH)/FPS}',*VENC,'-c:a','aac','-b:a','192k','-ac','2','-movflags','+faststart',OUT])
-    print('siap',END,[(i,n,round(ss,1)) for i,n,_,ss,_ in SH])
+    print('siap',END,[(i,n,ss,sp) for i,n,_,ss,sp in SH])
