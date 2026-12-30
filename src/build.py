@@ -18,7 +18,7 @@ S=[
  ('title','7589',.4,5.6,7,'zoom',(1.04,1.10,.5,.5),dict(kind='title')),
  ('bilik','7590',.35,3.5,6,'wipe',(1.05,1.12,.5,.6),dict(eye='RUANG PERIBADI',head=['4 bilik tidur'],sub='2 katil setiap bilik  •  8 pelajar')),
  ('katil','7588',.1,2.05,4,'zoom',(1.12,1.04,.5,.6),dict(eye='SERBA BAHARU',head=['Katil & tilam','baharu'],sub='Kipas siling  •  Bidai tingkap')),
- ('makan','7594',10.9,13.3,5,'wipe',(1.03,1.10,.5,.6),dict(eye='RUANG BERSAMA',head=['Dapur &','ruang makan'],sub='Meja makan dan kerusi disediakan')),
+ ('makan','7594',10.0,12.5,5,'wipe',(1.03,1.10,.5,.6),dict(eye='RUANG BERSAMA',head=['Dapur &','ruang makan'],sub='Meja makan dan kerusi disediakan')),
  ('dapur','7581',.1,2.4,4,'zoom',(1.66,1.74,.95,.60),dict(eye='DAPUR LENGKAP',head=['Tinggal masuk,','terus masak'],sub='Air fryer  •  Microwave  •  Blender')),
  ('gas','7582',.1,2.2,3,'zoom',(1.18,1.26,.7,.6),dict(eye='DAPUR LENGKAP',head=['Dapur gas'],sub='Peti ais  •  Periuk nasi')),
  ('sinki','7583',.1,2.0,3,'zoom',(1.10,1.18,.4,.65),dict(eye='DAPUR LENGKAP',head=['Sinki berkembar'],sub='Rak pinggan  •  Peralatan memasak')),
@@ -34,11 +34,12 @@ FE=['lnum','kern']
 def ease(x): x=min(max(x,0),1); return 1-(1-x)**4
 def ss(x): x=min(max(x,0),1); return x*x*(3-2*x)
 def probe(p): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p]))
+MINB=dict(kosong=6,cta=8)
 def timeline():
     t=0; out=[]
     for i,s in enumerate(S):
         n=s[4]; vo=f'{ROOT}/vo/{i+1:02d}.mp3'; vo=vo if os.path.exists(vo) else None
-        if vo: n=max(n,math.ceil((probe(vo)+.45)/B))
+        if vo: n=max(MINB.get(s[0],3),math.ceil((probe(vo)+.28)/B*2)/2)  # cut pada separuh beat
         a=round(t*FPS); t+=n*B; out.append((a,round(t*FPS),vo))
     return out
 
@@ -256,7 +257,7 @@ def main():
     open(f'{A.work}/l.txt','w').write(''.join(f"file 's{i:02d}.mp4'\n" for i in range(len(S))))
     cmd=['ffmpeg','-v','error','-y','-f','concat','-i',f'{A.work}/l.txt','-i',mus]; vs=[(a,v) for a,_,v in tl if v]
     fc=''
-    for j,(a,v) in enumerate(vs): cmd+=['-i',v]; ms=int(a/FPS*1000+200); fc+=f'[{j+2}:a]aresample=44100,aformat=channel_layouts=stereo,adelay={ms}|{ms}[v{j}];'
+    for j,(a,v) in enumerate(vs): cmd+=['-i',v]; ms=int(a/FPS*1000+130); fc+=f'[{j+2}:a]aresample=44100,aformat=channel_layouts=stereo,adelay={ms}|{ms}[v{j}];'
     if vs: fc+=''.join(f'[v{j}]' for j in range(len(vs)))+f'amix={len(vs)}:normalize=0,apad=whole_dur={dur},asplit[vo][sc];[1:a]volume=.55[mu];[mu][sc]sidechaincompress=threshold=.03:ratio=6:attack=30:release=350[d];[d][vo]amix=2:normalize=0,'
     else: fc+='[1:a]'
     fc+=f'loudnorm=I=-14:TP=-1.5:LRA=9,aresample=44100,atrim=0:{dur}[a]'
