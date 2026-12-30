@@ -1,6 +1,6 @@
 # Gaji RM3,000: Bujang vs Kahwin (anak satu)
 
-Status: DRAF. Jangan post sebelum pemilik akaun setuju.
+Status: video siap untuk semakan (`bujang-vs-kahwin.mp4`). Jangan post sebelum pemilik akaun setuju. Skrip akhir yang dirakam ada dalam `video.js`.
 
 1. **Hook:** Gaji sama, tiga ribu ringgit. Sorang bujang, sorang dah kahwin, anak satu. Hujung bulan, siapa yang masih boleh bernafas?
 2. **Gaji bersih:** Tolak KWSP, PERKESO semua, dua-dua dapat lebih kurang dua ribu enam ratus lima puluh. Okay, jom kira.
