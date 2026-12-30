@@ -5,3 +5,5 @@
 - Jangan bazir token/kredit: jangan jana dengan suara yang belum pasti suara Malaysia.
 - Skrip mesti bunyi macam orang Malaysia bersembang, bukan iklan. Jangan percepatkan suara.
 - Suara Malaysia ElevenLabs (disenaraikan sebagai Malay/Malaysian, ID berfungsi) ada dalam `VOICES` di `jana_suara.py`.
+- Suara pilihan: `dakstone`.
+- Kekalkan bunyi/lagu latar asal klip dan beri ruang tanpa voiceover, supaya video tak penuh dengan voiceover.
