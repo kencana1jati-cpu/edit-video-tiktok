@@ -10,3 +10,7 @@
 
 ## Video
 - Kekalkan HDR (HLG, BT.2020, 10-bit HEVC) macam rakaman iPhone. Jangan tukar ke SDR.
+
+## Gaya edit
+- Jangan bosan: video pendek (~15-20 saat), potongan setiap ~1 saat, hook soalan/teka-teki dalam 2 saat pertama. Elak skrip macam baca jadual dan poster beku lama.
+- Rujuk `bina_pendek.py` (versi terkini). `bina_video.py` ialah versi panjang lama.
