@@ -1,7 +1,7 @@
-"""Guna: python3 bina_video.py <folder_kerja> <lelaki|wanita>
+"""Guna: python3 bina_video.py <folder_kerja> <nama suara, cth. hadi>
 Folder kerja perlu ada src/755[3-6].mov, src/poster.jpg, <suara>.mp3 dan <suara>.json."""
 import json,re,subprocess,sys
-W,V=sys.argv[1:3]; TEMPO=1.08; GAP=.16
+W,V=sys.argv[1:3]; TEMPO=1.0; GAP=.3
 def run(*a): return subprocess.run(a,check=True,capture_output=True,text=True,cwd=W)
 dur=float(run("ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",V+".mp3").stdout)
 log=run("ffmpeg","-hide_banner","-i",V+".mp3","-af","silencedetect=-35dB:d=0.25","-f","null","-").stderr

@@ -1,0 +1,7 @@
+# Peraturan projek
+
+## Suara voiceover (WAJIB)
+- Guna suara asli Malaysia SAHAJA. Jangan sesekali guna suara luar negara yang dipaksa cakap Melayu.
+- Jangan bazir token/kredit: jangan jana dengan suara yang belum pasti suara Malaysia.
+- Skrip mesti bunyi macam orang Malaysia bersembang, bukan iklan. Jangan percepatkan suara.
+- Suara Malaysia ElevenLabs (disenaraikan sebagai Malay/Malaysian, ID berfungsi) ada dalam `VOICES` di `jana_suara.py`.
