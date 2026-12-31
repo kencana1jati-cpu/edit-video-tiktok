@@ -121,9 +121,75 @@ def pill(o,s,u,out):
     f=ImageFont.truetype(r.FONT[0],58);L=Image.new('RGBA',(W,H),(0,0,0,0));d=ImageDraw.Draw(L);w=d.textlength(s,font=f)+130;y=1490+60*max(0,1-u/.12)**2
     d.rounded_rectangle((W/2-w/2,y-52,W/2+w/2,y+52),52,fill=(7,11,28,235));x=W/2-w/2+54;d.ellipse((x-15,y-15,x+15,y+15),fill=(255,178,72,255));d.text((x+34,y),s,font=f,fill=(255,255,255,255),anchor='lm')
     a=np.asarray(L).astype(np.float32);k=a[...,3:]/255*min(1,u/.08)*out;return o*(1-k)+a[...,2::-1]*k
+# ---------- finale: 2026 burns, 2027 lights up ----------
+T0=52-77/30                                    # clip frame 77 (ignition) lands on the 52 s downbeat
+def clipf(t): return cv2.imread(f'work2/clip/{int(np.clip(round((t-T0)*30),0,299)):04d}.jpg').astype(np.float32)
+def noise(w,h,seed):
+    g=np.random.default_rng(seed);n=np.zeros((h,w),np.float32)
+    for c,a in((4,1.),(9,.6),(22,.35),(55,.2),(130,.1)):n+=a*cv2.resize(g.random((max(2,c*h//w),c)).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC)
+    n-=n.min();return n/n.max()
+CARDS=['sea','avenue','palace','beach','pink','autumn','decker','labuan','walk','castle','macau','smile','rose','wave','jetski','city','hk','trail','food','jetty','stairs','wall','street','sea','avenue','palace','autumn','pink']
+_g=np.random.default_rng(11);ANG=(np.linspace(-.18,1.18,len(CARDS))+_g.uniform(-.02,.02,len(CARDS)))*np.pi;_g.shuffle(ANG)  # fan above the horizon
+SPD=_g.uniform(.75,1.35,len(CARDS));ROT=_g.uniform(-1,1,len(CARDS));DEL=_g.uniform(0,.38,len(CARDS));_cd={}
+def card(k):
+    if k not in _cd:
+        i=r.cover(r.raw(CARDS[k]),300,430);i=cv2.copyMakeBorder(i,11,11,11,11,cv2.BORDER_CONSTANT,value=(255,255,255));_cd[k]=(i.astype(np.float32),noise(322,452,100+k))
+    return _cd[k]
+def cards(o,t):
+    for k in np.argsort(-DEL):
+        v=t-52.12-DEL[k]
+        if v<=0 or v>2.6:continue
+        # blast out, hang in slow motion, then drift and burn up
+        p=1-np.exp(-v*3.4);rad=250+SPD[k]*(430*p+120*v);s=(.16+.52*p+.10*v)*(.8+.35*SPD[k]);x=W/2+np.cos(ANG[k])*rad*.92;y=800-np.sin(ANG[k])*rad*1.12+55*v*v
+        i,n=card(k);out=max(0,v-.9);s*=1+.55*out*out;x=W/2+(x-W/2)*(1+.75*out*out);y=800+(y-800)*(1+.75*out*out)
+        a=np.full(n.shape,1-ease((v-1.7)/.7),np.float32)
+        lit=.92+.45*np.exp(-v*4);im=i*np.float32([.80,.93,1.06])*lit
+        h,w=n.shape;tilt=np.cos(ROT[k]*3+v*ROT[k]*2.6);th=ROT[k]*.9+v*ROT[k]*.8;c,j=np.cos(th),np.sin(th);sx=s*(.35+.65*abs(tilt))
+        M=np.float32([[c*sx,-j*s,x-(c*sx*w/2-j*s*h/2)],[j*sx,c*s,y-(j*sx*w/2+c*s*h/2)]]);wp=lambda z:cv2.warpAffine(z,M,(W,H),flags=cv2.INTER_LINEAR)
+        A=wp(a*min(1,v/.06))[...,None];o=o*(1-A)+wp(im*a[...,None])*min(1,v/.06)
+    return o
+_e=np.random.default_rng(21);EM=np.stack([_e.uniform(0,W,260),_e.uniform(0,H*1.2,260),_e.uniform(60,330,260),_e.uniform(0,6.28,260),_e.uniform(1.2,4.6,260)],1)
+def embers(o,t,g):
+    if g<=0:return o
+    l=np.zeros((H,W),np.float32)
+    for x,y,v,p,z in EM:
+        yy=(y-v*(t-49))%(H*1.2);xx=(x+38*np.sin(t*1.7+p))%W;f=.55+.45*np.sin(t*9+p*5)
+        cv2.circle(l,(int(xx*8),int(yy*8)),int(z*8),float(f),-1,cv2.LINE_AA,3)
+    b=cv2.GaussianBlur(l,(0,0),7)*2.2;return o+(np.stack([l*70,l*170,l*255],-1)+np.stack([b*10,b*80,b*220],-1))*g
+def finale(t):
+    c=clipf(t);x=t-52
+    if x>=0:  # impact: punch-in and shake, settling
+        z=1+.10*np.exp(-x*3.2)+.012*min(x,5.5);k=20*np.exp(-x*3.6)
+        M=np.float32([[z,0,W/2*(1-z)+k*np.sin(x*71)],[0,z,820*(1-z)+k*np.cos(x*83)]]);c=cv2.warpAffine(c,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101)
+        if x<.5:  # radial heat streaks
+            q=np.exp(-x*7);bl=sum(cv2.warpAffine(c,cv2.getRotationMatrix2D((W/2,800),0,1+.035*n),(W,H)) for n in range(1,6))/5;c=c*(1-.6*q)+bl*.6*q
+    o=c
+    if t<50.75:
+        p=cv2.warpAffine(r.P(r.TARGET),cv2.getRotationMatrix2D((W/2,H*.55),0,1+.05*(t-46.75)/3),(W,H)).astype(np.float32)
+        n=np.clip(p/255,0,1);g=n@np.float32([.114,.587,.299]);n=np.clip(g[...,None]+(n-g[...,None])*1.14,0,1);n=n+.35*(n*n*(3-2*n)-n);p=n*255*r.VIG
+        q=np.clip((t-49.35)/1.3,0,1);d=np.hypot((r.X-W*.47)/W,(r.Y-H*.56)/H*1.2);v=np.clip((1.25-1.5*q-d)/.3,0,1)[...,None];v=v*v*(3-2*v)
+        o=p*v*(1-.35*q)*(1+q*np.float32([-.35,-.08,.10]))+c*ease((q-.45)/.55)
+    if 0<x<3.2:o=cards(o,t)
+    o=embers(o,t,.55*ease((t-49.6)/.8) if t<52 else (1.*np.exp(-x*.35)+.25)*(1-ease((t-56.9)/.6)))
+    if x>=0:o=o+np.float32([60,150,235])*.55*np.exp(-x*9)
+    o=np.clip(o,0,255)
+    if t>57.2:  # golden light blooms out of 2027 and opens onto the two of you
+        q=ease((t-57.2)/.85);z=1.09-.045*ease((t-57.2)/2.8)
+        w=cv2.warpAffine(r.P(r.TARGET),cv2.getRotationMatrix2D((W/2,H*.55),0,z),(W,H)).astype(np.float32)*r.VIG
+        d=np.hypot((r.X-W/2)/W,(r.Y-800)/H*1.3);a=ease((q*1.75-d)/.45)[...,None];g=4*q*(1-q)
+        o=np.clip(o,0,255)*(1-a)+w*a+np.float32([70,165,240])*.75*g*np.exp(-((d-q*1.5)/.35)**2)[...,None]
+        o=embers(o,t,.45*ease((t-57.6)/.5))
+    if t>57.9:
+        from PIL import Image,ImageDraw,ImageFont
+        k=ease((t-57.9)/.5);L=Image.new('L',(W,H),0);d=ImageDraw.Draw(L)
+        d.text((W/2,330),'hello, 2027',font=ImageFont.truetype('work/serif.ttf',186),fill=255,anchor='mm');d.text((W/2,470),'N E X T   C H A P T E R ,   T O G E T H E R',font=ImageFont.truetype('work/sans.ttf',40),fill=255,anchor='mm')
+        m=np.asarray(L).astype(np.float32)/255;sh=cv2.resize(cv2.GaussianBlur(cv2.resize(m,(W//4,H//4)),(0,0),9),(W,H));o=np.clip(o,0,255)*(1-.62*k*np.exp(-((r.Y-400)/190)**2)[...,None])*(1-.6*k*np.clip(sh*2.6,0,1)[...,None]);o=o*(1-k*m[...,None])+np.float32([235,248,255])*k*m[...,None]
+    return np.clip(o,0,255).astype(np.uint8)
 LAND=[p[0] for p in PH]+[k for p in PH if p[2] for k in p[0]+np.cumsum([i[2]*.5 for i in p[2][:-1]])]
 def frame(i,post=True):
-    t=i/FPS;o=np.float32(scene(t))
+    t=i/FPS
+    if t>=49.3:return finale(t)
+    o=np.float32(scene(t))
     if t<4:return np.clip(lyric(film(o,t),t),0,255).astype(np.uint8)
     ismap=any(m[0]<=t<m[1] for m in MAPS) or 38<=t<42
     ca=sum(14*np.exp(-(t-x)*10) for x in LAND if 0<=t-x<.5)+sum(24*np.exp(-(t-x)*9) for x in(24,32,34,42) if 0<=t-x<.6)
@@ -138,10 +204,9 @@ def frame(i,post=True):
     if 34.05<=t<37.9:
         k=ease((t-34.1)/3.0);o=r.text(o,f'{int(20956*k):,}',430,200,t-34.05,1,r.YEL);o=r.text(o,'MEMORIES',590,96,t-34.05,1)
     if 43<=t<45:o=r.text(o,'KEEP LOOKING…',430,112,t-43,min(1,(45-t)/.2))
-    if 47.2<=t<50:o=r.text(o,'OUR 2026',330,170,t-47.2,min(1,(50-t)/.2),r.YEL)
+    if 47.2<=t<49.35:o=r.text(o,'OUR 2026',330,170,t-47.2,min(1,(49.35-t)/.2),r.YEL)
     fl=sum(.45*np.exp(-(t-x)*13) for x in(24,42) if 0<=t-x<.4)
     o=o*(1-fl)+255*fl
-    if t>51.8:q=ease((t-51.8)/.15);o=o*(1-q)+film(scOpen(0),0)*q  # settle into the opening grade: seamless loop
     return np.clip(o,0,255).astype(np.uint8)
 if __name__=='__main__':
     r.frame=frame;s=r.mosaic_setup
