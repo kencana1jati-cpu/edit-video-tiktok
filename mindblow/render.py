@@ -16,6 +16,7 @@ def sharp(i): return cv2.addWeighted(i,1.45,cv2.GaussianBlur(i,(0,0),2.2),-.45,0
 def raw(n):
     i=cv2.imread((glob.glob(f'work/tiles/[fc]_{n}.png')+glob.glob(f'work/tiles/{n}.png'))[0])
     if n=='beach': i=i[150:1120,25:695]
+    if n=='hug': i=i[70:1197,28:662]
     if n=='selfie': i=i[30:1100,50:652]
     if n in('garden','mirror'): i=i[0:1050,60:650]
     return i
@@ -25,7 +26,7 @@ def P(n):
     return _c[n]
 _cl={}
 def clip(n):
-    a,b=dict(street=(61.6,63.45),walk=(63.6,64.95),wave=(48.0,49.35),plaza=(58.55,59.9))[n]
+    a,b=dict(street=(61.6,63.45),walk=(63.6,64.95),wave=(48.0,49.35),plaza=PLAZA)[n]
     if n not in _cl:
         if n=='street': # 4x motion-interpolated so the time-warp stays smooth
             if not os.path.exists('work/street.mp4'):
@@ -41,6 +42,7 @@ def ease(u): u=np.clip(u,0,1);return u*u*(3-2*u)
 def framed(i,b=16):
     i=i.copy();cv2.rectangle(i,(0,0),(W-1,H-1),(255,255,255),b*2);return i
 # ---------- A: droste ----------
+HERO=('castle',(.36,.2));TARGET='selfie';OPEN='selfie';SCENIC=None;HOLD=0;PLAZA=(58.55,59.9)
 def droste(name,p,S,phase,twist,rot=0):
     src=framed(P(name),14);blur=cv2.GaussianBlur(src,(0,0),1.8)
     px,py=p[0]*W,p[1]*H
@@ -61,9 +63,9 @@ def droste(name,p,S,phase,twist,rot=0):
 def scA(t):
     if t<2: # one smooth dive per beat-pair, eased
         u=t; ph=np.floor(u)+ (lambda v:.15*v+.85*v**3)(u%1)
-        return droste('castle',(.36,.2),3.4,ph,False)
+        return droste(*HERO,3.4,ph,False)
     u=t-2
-    return droste('castle',(.36,.2),3.4,u*.6+u*u*.35,True,rot=u*.5)
+    return droste(*HERO,3.4,u*.6+u*u*.35,True,rot=u*.5)
 # ---------- B: portal zoom ----------
 SEQ=[('beach',(.35,.17)),('sea',(.55,.2)),('hug',(.5,.18)),('street',(.32,.22)),('church',(.5,.2)),('castle',(.36,.19)),('avenue',(.62,.18)),('jetski',(.5,.15)),
 ('palace',(.5,.17)),('bus',(.5,.18)),('wave',(.76,.2)),('road',(.45,.17)),('parents',(.62,.15)),('smile',(.22,.2)),('wall',(.3,.18)),('table',(.3,.22)),('selfie',(.5,.17))]
@@ -148,7 +150,7 @@ def atlas(tw):
     if tw not in AT:
         th=tw*16//9;a=np.zeros((GY*th,GX*tw,3),np.uint8)
         for k,n in enumerate(NAMES):
-            i=FRAME0 if n=='castle' else P(n);r,c=divmod(k,GX);a[r*th:r*th+th,c*tw:c*tw+tw]=cv2.resize(i,(tw,th),interpolation=cv2.INTER_AREA)
+            i=FRAME0 if n==HERO[0] else P(n);r,c=divmod(k,GX);a[r*th:r*th+th,c*tw:c*tw+tw]=cv2.resize(i,(tw,th),interpolation=cv2.INTER_AREA)
         AT[tw]=a
     return AT[tw]
 def tex(idx,u,v,tw):
@@ -199,7 +201,7 @@ def paste(o,m,i,g):
 N=54;START=(23,24);END=(32,37)
 def mosaic_setup():
     global TI,TGT,MEAN
-    tgt=P('selfie');TGT=cv2.GaussianBlur(cv2.resize(tgt,(540,960),interpolation=cv2.INTER_AREA),(0,0),2.2)
+    tgt=P(TARGET);TGT=cv2.GaussianBlur(cv2.resize(tgt,(540,960),interpolation=cv2.INTER_AREA),(0,0),2.2)
     cell=cv2.resize(tgt,(N,N),interpolation=cv2.INTER_AREA).astype(np.float32)
     MEAN=np.array([cv2.resize(atlas(90)[k//GX*160:k//GX*160+160,k%GX*90:k%GX*90+90],(1,1),interpolation=cv2.INTER_AREA)[0,0] for k in range(len(NAMES))],np.float32)
     TI=np.zeros((N,N),int)
@@ -209,11 +211,17 @@ def mosaic_setup():
             for q in ((r,c-1),(r-1,c),(r-1,c-1),(r-1,c+1),(r,c-2),(r-2,c)):
                 if min(q)>=0 and q[1]<N:d[TI[q]]+=300
             TI[r,c]=np.argmin(d)
-    TI[START[1],START[0]]=NAMES.index('selfie');TI[END[1],END[0]]=0
+    TI[START[1],START[0]]=NAMES.index(OPEN)
+    if SCENIC: # keep close-up faces away from the two dive points
+        for cx,cy in(START,END):
+            for r in range(cy-5,cy+6):
+                for c in range(cx-5,cx+6):TI[r,c]=NAMES.index(SCENIC[(r*3+c*5+(r*c)%3)%len(SCENIC)])
+        TI[START[1],START[0]]=NAMES.index(OPEN)
+    TI[END[1],END[0]]=NAMES.index(HERO[0])
 def scG(t):
     u=t-28
-    if u<5.6: e=ease(np.clip((u-.35)/4.0,0,1));cell=START
-    else: e=1-np.clip((u-5.6)/2.37,0,1)**1.7;cell=END
+    if u<5.6+HOLD: e=ease(np.clip((u-.35)/4.0,0,1));cell=START
+    else: e=1-np.clip((u-5.6-HOLD)/2.37,0,1)**1.7;cell=END
     lh=-np.log(N)*(1-e);h=np.exp(lh)
     c0=(np.array(cell)+.5)/N;c=c0+(.5-c0)*(h-1/N)/(1-1/N)
     mx,my=(X+.5)/W-.5,(Y+.5)/H-.5;mx,my=c[0]+mx*h,c[1]+my*h
@@ -226,6 +234,10 @@ def scG(t):
         tg=rm(TGT,mx*540,my*960).astype(np.float32)
         q=.88*k;o=o+(tg-MEAN[idx])*q
         m=.42*ease((h-.25)/.75);o=o*(1-m)+tg*m
+    if HOLD: # mosaic resolves into the real photo
+        q=ease((u-4.75)/.7)*(1-ease((u-5.6-HOLD)/.35))
+        if q>0:
+            z=1+.05*max(0,u-4.75)/(1+HOLD);o=o*(1-q)+cv2.warpAffine(P(TARGET),cv2.getRotationMatrix2D((W/2,H*.55),0,z),(W,H))*q
     return o
 # ---------- text ----------
 FONT=[f for f in subprocess.check_output(['fc-list',':family=Inter Display:style=Black','file'],text=True).replace(': ','').split('\n') if f]+[f for f in subprocess.check_output(['fc-list',':family=Inter:style=Black','file'],text=True).replace(': ','').split('\n') if f]
@@ -266,7 +278,7 @@ def frame(i,post=True):
     o=captions(o,t);o=o*(1-fl)+255*fl
     return np.clip(o,0,255).astype(np.uint8)
 # the tile we dive into at the end is the opening shot, so the video loops
-FRAME0=np.clip(droste('castle',(.36,.2),3.4,0,False),0,255).astype(np.uint8)
+FRAME0=np.clip(droste(*HERO,3.4,0,False),0,255).astype(np.uint8)
 def main():
     if sys.argv[1]=='stills':
         ts=list(map(float,sys.argv[3:]))

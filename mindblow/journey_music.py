@@ -1,14 +1,13 @@
-"""50 s arrangement for journey.py, reusing the instruments and mastering in music.py"""
+"""52 s arrangement for journey.py, reusing the instruments and mastering in music.py"""
 import os
 s=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'music.py')).read()
-exec(s.split('KICKS=[]')[0].replace('D=36','D=50'));KICKS=[]
-# hook
-add(L,boom(1.6),0,.55)
-for t in np.arange(0,4,.5):add(L,hat,t,.3);pluck(t,[84,80][int(t*2)%2],.16)
-for t in(0,2):chord(t,2,.10,900)
-arp(2,4,.12);add(L,riser(2),2,.16);add(L,whoosh(1.9),2.05,.35);add(L,whoosh(.45),.55,.2);add(L,whoosh(.45),1.55,.2)
+exec(s.split('KICKS=[]')[0].replace('D=36','D=52'));KICKS=[]
+# opening: soft pads, slow piano-like plucks, a breath into the map
+for t in(0,2):chord(t,2.2,.13,700);bass(t,1.9,.12)
+for t,n in((0,72),(.5,80),(1,84),(1.5,79),(2,77),(2.5,80),(3,85),(3.5,84)):pluck(t,n,.24,.3*np.sin(t*4))
+add(SEND,whoosh(1.2,False),0,.10);add(L,whoosh(1.4),2.6,.16)
 # travel groove
-add(L,boom(),4,.6)
+add(L,boom(),4,.45)
 for i in range(36):
     t=4+i*B;KICKS.append(t);add(L,kick,t,.72);add(L,hat,t+.25,.24,.2);add(L,hat,t+.125,.08,-.3)
     if i%2:add(L,clap,t,.26)
@@ -41,6 +40,6 @@ add(L,boom(3),42,.6)
 for t in(42,44):chord(t,2,.11,1200+(t-42)*900);bass(t,1.9,.28)
 arp(42,46,.13);add(L,riser(2.3,110,660),44.05,.1);add(L,whoosh(2.2),44.15,.3)
 add(L,boom(3),46.35,.85);add(SEND,clap,46.35,.5)
-for t,d in((46.35,1.6),(48,1.9)):chord(t,d,.2 if t<47 else .12,5000 if t<47 else 2000);bass(t,d,.32)
-arp(47,50,.11);add(L,riser(1.95,110,1100),48.02,.15);add(L,whoosh(1.95),48.02,.42)
+for t,d in((46.35,1.6),(48,2),(50,1.9)):chord(t,d,.2 if t<47 else .12,5000 if t<47 else 2000);bass(t,d,.32)
+arp(47,52,.11);add(L,riser(1.95,110,1100),50.02,.15);add(L,whoosh(1.95),50.02,.42)
 exec(s[s.index('# sidechain'):])
