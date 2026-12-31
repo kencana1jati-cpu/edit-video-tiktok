@@ -11,3 +11,6 @@ python src/build.py --clips FOLDER_SDR --work FOLDER_KERJA --out output/video.mp
 
 Jika fail `vo/01.mp3` hingga `vo/15.mp3` wujud, suara dimasukkan dan durasi babak menyesuaikan diri.
 Teks dan potongan setiap babak berada dalam senarai `S` di `src/build.py`.
+
+Versi moody (gelap, sinematik, lo-fi): tambah `GAYA=moody` sebelum arahan `python src/build.py`.
+Hasil: `output/kediaman-pelajar-sejati-moody.mp4`

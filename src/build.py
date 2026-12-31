@@ -10,7 +10,10 @@ W,H,FPS,B=1080,1920,30,0.625
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IV=(250,245,235); GOLD=(233,200,136); INK=np.array([17,14,12],np.float32)
 FN={'s':'CG','i':'CGI','m':'M5','b':'M7'}
-def font(k,s): return ImageFont.truetype(f'{ROOT}/fonts/{FN[k]}.ttf',s)
+MOODY=os.environ.get('GAYA')=='moody'   # GAYA=moody: gelap, sinematik, font tebal, muzik lo-fi
+FS=dict(s=1.0,i=1.0)
+if MOODY: GOLD=(244,168,88); IV=(240,244,247); INK=np.array([7,10,14],np.float32); FN.update(s='BN',i='M5'); FS=dict(s=1.14,i=.58)
+def font(k,s): return ImageFont.truetype(f'{ROOT}/fonts/{FN[k]}.ttf',int(s*FS.get(k,1)))
 
 # (id, klip, mula, tamat, beat, transisi, zum(dari,ke,cx,cy), teks)
 S=[
@@ -54,7 +57,7 @@ def sprite(txt,fn,color,track=0):
     al=np.asarray(im,np.float32)/255
     if color=='gold':
         h=al.shape[0]; y=np.linspace(0,1,h)[:,None]
-        c=np.stack([np.interp(y[:,0],[0,.35,.62,1],v) for v in([252,238,196,240],[236,204,150,214],[196,140,84,160])],1)
+        c=np.stack([np.interp(y[:,0],[0,.35,.62,1],v) for v in(([255,250,206,235],[255,252,218,242],[255,254,230,248]) if MOODY else ([252,238,196,240],[236,204,150,214],[196,140,84,160]))],1)
         rgb=np.repeat(c[:,None],al.shape[1],1).astype(np.float32)
     else: rgb=np.broadcast_to(np.array(color,np.float32),al.shape+(3,)).copy()
     return rgb,al
@@ -92,9 +95,10 @@ def rrect(f,x0,y0,x1,y1,r,col,o,stroke=0):
 
 yy=np.linspace(0,1,H)[:,None,None].astype(np.float32)
 GRAD=np.clip((yy-.52)/.26,0,1)**1.2*.70; TOP=np.clip(1-yy/.16,0,1)*.22
-XX,YY=np.meshgrid(np.linspace(-1,1,W),np.linspace(-1,1,H)); VIG=(1-.16*np.clip(XX**2*.6+YY**2*.6-.35,0,1))[...,None].astype(np.float32)
+XX,YY=np.meshgrid(np.linspace(-1,1,W),np.linspace(-1,1,H)); VIG=(1-(.62 if MOODY else .16)*np.clip(XX**2*.6+YY**2*.6-.35,0,1))[...,None].astype(np.float32)
 rng=np.random.default_rng(11); D=rng.random((70,5))
 def dust(f,t,o):
+    if MOODY: return
     lay=np.zeros((H//4,W//4),np.float32)
     for a,b,c,d,e in D:
         x=(a+.03*math.sin(t*(.4+c)+d*6))%1*W/4; y=(b-t*(.012+.03*c))%1*H/4
@@ -180,6 +184,13 @@ KIND=dict(title=title,jarak=jarak,harga=harga,kosong=kosong,cta=cta)
 
 # ---------- imej ----------
 def grade(f):
+    if MOODY:
+        x=(f.astype(np.float32)/255)**1.42; l=x.mean(2,keepdims=True); x=l+(x-l)*.80
+        x=x+(x*x*(3-2*x)-x)*.45; x=x*.84
+        l=np.clip(x.mean(2,keepdims=True),0,1); x=x+(1-l)**2*np.array([-.008,.012,.034],np.float32)
+        x=x*(1+l*np.array([-.035,.0,.05],np.float32))
+        b=cv2.GaussianBlur(cv2.resize(np.clip(x-.62,0,1),(W//8,H//8)),(0,0),9); x=x+cv2.resize(b,(W,H))*.55
+        return np.clip(x,0,1)*255*VIG
     f=f.astype(np.float32); x=f/255; x=np.clip(x,0,1)**.92; x=x+(x*x*(3-2*x)-x)*.35
     l=x.mean(2,keepdims=True); x=l+(x-l)*1.10
     x*=np.array([1.035,1.0,.945],np.float32); x+=np.array([.004,.002,.006],np.float32)
@@ -207,7 +218,12 @@ def warm(job):
     i,n,A=job; segment(i,n,A,True)
 def picture(i,k,n,fr):
     z0,z1,x,y=S[i][6]; T=S[i][7]; g=k/max(1,n-1)
-    f=grade(zoom(fr[min(k,len(fr)-1)],z0+(z1-z0)*g,x,y))
+    z=z0+(z1-z0)*g
+    if MOODY and T.get('kind') in(None,'title'):   # zum tersentak pada beat
+        bt=B*FPS; nb=n/bt; h=round(nb/2)*bt
+        if nb>=3 and k>=h and S[i][0]!='dapur': z*=1+.13*ease((k-h)/7)
+        z*=1+.012*math.exp(-(k%bt)/4)
+    f=grade(zoom(fr[min(k,len(fr)-1)],z,x,y))
     if T.get('kind') in('jarak','harga','kosong','cta'): f=cv2.GaussianBlur(cv2.resize(f,(W//4,H//4)),(0,0),5); f=cv2.resize(f,(W,H))
     f+=(INK-f)*TOP
     if 'head' in T: f+=(INK-f)*GRAD
@@ -229,14 +245,14 @@ def render(job):
         if tr=='zoom' and k<10:
             p=ease((k+1)/11); f=zblur(zoom(f,1+.28*(1-p),.5,.5),.16*(1-p))
             if k<5: q=(k+1)/6; pv=zblur(zoom(prev,1+.35*q,.5,.5),.14*q); f=pv+(f-pv)*ss(q)
-            f+=np.array([255,214,150],np.float32)*.20*(1-p)
+            f+=np.array([150,190,225] if MOODY else [255,214,150],np.float32)*.20*(1-p)
         if tr=='wipe' and k<16:
             p=ss((k+1)/17); e=p*(W+520)-260; X=np.arange(W)[None]+(np.arange(H)[:,None]-H/2)*.18
             m=np.clip((e-X)/3+.5,0,1)[...,None].astype(np.float32); pv=np.roll(prev,int(60*p),1); f=pv+(f-pv)*m
-            gl=(np.exp(-((X-e)/5)**2)+.35*np.exp(-((X-e)/60)**2))[...,None].astype(np.float32); f+=(np.array([255,222,160],np.float32)-f)*np.clip(gl,0,1)
+            gl=(np.exp(-((X-e)/5)**2)+.35*np.exp(-((X-e)/60)**2))[...,None].astype(np.float32); f+=(np.array([205,228,245] if MOODY else [255,222,160],np.float32)-f)*np.clip(gl,0,1)
         if i==len(S)-1: f*=1-ss((k-(n-10))/10)
         if i==0: pass
-        f+=cv2.resize(g.normal(0,1.6,(H//2,W//2)).astype(np.float32),(W,H))[...,None]
+        f+=cv2.resize(g.normal(0,4.2 if MOODY else 1.6,(H//2,W//2)).astype(np.float32),(W,H))[...,None]
         u=np.clip(f,0,255).astype(np.uint8)
         if stills: Image.fromarray(u).save(f'{A.work}/still_{(a+k)/FPS:05.2f}.png')
         else: ff.stdin.write(u.tobytes())
@@ -253,7 +269,7 @@ def main():
         list(ex.map(render,[(i,tl,A,st) for i in ids]))
     if st or not A.out: return
     mus=f'{A.work}/music.wav'
-    subprocess.run([sys.executable,f'{ROOT}/src/music.py',mus,str(dur),','.join(str(a/FPS) for a,_,_ in tl[1:]),','.join(str(tl[i][0]/FPS) for i in(1,12,14))],check=True)
+    subprocess.run([sys.executable,f'{ROOT}/src/{"music_moody" if MOODY else "music"}.py',mus,str(dur),','.join(str(a/FPS) for a,_,_ in tl[1:]),','.join(str(tl[i][0]/FPS) for i in(1,12,14))],check=True)
     open(f'{A.work}/l.txt','w').write(''.join(f"file 's{i:02d}.mp4'\n" for i in range(len(S))))
     cmd=['ffmpeg','-v','error','-y','-f','concat','-i',f'{A.work}/l.txt','-i',mus]; vs=[(a,v) for a,_,v in tl if v]
     fc=''
