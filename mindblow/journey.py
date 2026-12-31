@@ -2,18 +2,18 @@
 import sys,render as r,numpy as np,cv2
 from render import W,H,FPS,ease,np,cv2
 # everyone stays except the older couples; no close-up at the end
-r.NAMES[:]=[n for n in r.NAMES if n not in('park','parents','selfie')]+['labuan','pink','macau','hk','jetty','decker']
-r.HERO=('sea',(.5,.19));r.TARGET='avenue';r.OPEN='church';r.HOLD=2;r.PLAZA=(58.55,59.9)
-r.SCENIC=['pink','avenue','church','walk','sea','rose','decker','stairs','autumn','palace','hug','food']
+r.NAMES[:]=[n for n in r.NAMES if n not in('park','parents','church','hug','selfie')]+['labuan','pink','macau','hk','jetty','decker']
+r.HERO=('sea',(.5,.19));r.TARGET='avenue';r.OPEN='castle';r.HOLD=2;r.PLAZA=(58.55,59.9)
+r.SCENIC=['pink','avenue','walk','sea','rose','decker','stairs','autumn','palace','food']
 r.FRAME0=r.P('sea')
 r.GY=-(-len(r.NAMES)//r.GX)
 # (start,end,src_from,src_to,pin where the photo portal opens,pin the last photo falls back into)
 MAPS=[(4,6,3.9,6.6,(.60,.40),(.45,.45)),(8,10,8.6,13.2,(.33,.51),(.60,.40)),(11.5,13.5,15.1,18.6,(.47,.56),(.8,.62)),(14.5,15.5,21.2,24,(.765,.585),(.2,.51)),
 (16.5,18.5,25.8,29.9,(.65,.55),(.63,.42)),(20,21,32.2,34.8,(.46,.36),(.23,.775)),(22,24,36.6,40.3,(.6,.505),(.62,.465)),(26,27,41.0,42.4,(.56,.615),(.53,.34)),(29,30,42.6,43.3,(.55,.375),(.56,.615))]
 PH=[(6,8,None),(10,11.5,[('labuan',(.78,.17),1),('pink',(.4,.17),1),('k_trail',0,1)]),(13.5,14.5,[('jetski',0,2)]),(15.5,16.5,[('sea',(.55,.2),1),('beach',0,1)]),
-(18.5,20,[('k_city',(.5,.15),1),('k_hk',(.5,.16),1),('k_macau',0,1)]),(21,22,[('jetty',0,2)]),(24,26,[('decker',(.3,.17),1),('k_autumn',(.5,.15),1),('church',0,2)]),
-(27,29,[('hug',(.5,.18),1),('castle',(.36,.19),1),('wave',(.76,.2),1),('smile',0,1)]),(30,32,[('palace',(.5,.17),1),('street',(.32,.22),1),('road',(.45,.17),1),('walk',0,1)])]
-FIRST={a:(p[0][0] if p else None) for a,b,p in PH}; LAST={b:(p[-1][0] if p else None) for a,b,p in PH};LAST[4]='hug'
+(18.5,20,[('k_city',(.5,.15),1),('k_hk',(.5,.16),1),('k_macau',0,1)]),(21,22,[('jetty',0,2)]),(24,26,[('decker',(.3,.17),2),('k_autumn',0,2)]),
+(27,29,[('castle',(.36,.19),2),('wave',(.76,.2),1),('smile',0,1)]),(30,32,[('palace',(.5,.17),1),('street',(.32,.22),1),('road',(.45,.17),1),('walk',0,1)])]
+FIRST={a:(p[0][0] if p else None) for a,b,p in PH}; LAST={b:(p[-1][0] if p else None) for a,b,p in PH};LAST[4]='palace'
 TAG=[(10,11.5,'KOMODO'),(13.5,14.5,'LAKE TOBA'),(18.5,19,'SHENZHEN'),(19,19.5,'HONG KONG'),(19.5,20,'MACAU'),(24,26,'LONDON'),(27,29,'GRANADA'),(30,32,'MADRID')]
 BURST=['s_09','s_25','s_04','s_20','s_22','s_34']
 def mapf(ts): return cv2.imread(f'work2/map/{int(np.clip(round(ts*30)+1,1,1694)):05d}.jpg')
@@ -87,7 +87,7 @@ def scOpen(t):
     if t>1.15:
         c=r.clip('walk');x=np.clip((t-1.15)*21,0,len(c)-1.01);k=int(x)
         b=push(cv2.addWeighted(c[k],1-(x-k),c[k+1],x-k,0),1.0+.05*(t-1.15),.5,.6);q=ease((t-1.15)/.55);a=a*(1-q)+b*q
-    if t>2.45: q=ease((t-2.45)/.55);a=a*(1-q)+push(r.P('hug'),1.09-.058*(t-2.45),.5,.6)*q
+    if t>2.45: q=ease((t-2.45)/.55);a=a*(1-q)+push(r.P('palace'),1.09-.058*(t-2.45),.5,.6)*q
     return a
 def film(o,t):
     """faded blacks, warm highlights, bloom, drifting light leak, fine grain"""
@@ -102,7 +102,7 @@ def lyric(o,t):
     from PIL import Image,ImageDraw,ImageFont
     for a,b,big,small in((.12,1.3,'one year','T W E N T Y   T W E N T Y - S I X'),(1.5,2.6,'20,956 photos','E V E R Y   O N E   A   M E M O R Y'),(2.8,3.95,'44,849 km','E V E R Y   S T E P   A   S T O R Y')):
         if not a<=t<b:continue
-        k=ease((t-a)/.35)*(1-ease((t-b+.25)/.25));L=Image.new('L',(W,H),0);d=ImageDraw.Draw(L);y=430-18*(1-ease((t-a)/.6))
+        k=ease((t-a)/.35)*(1-ease((t-b+.25)/.25));L=Image.new('L',(W,H),0);d=ImageDraw.Draw(L);y=(430 if t<2.7 else 300)-18*(1-ease((t-a)/.6))
         d.text((W/2,y),big,font=ImageFont.truetype('work/serif.ttf',196 if len(big)<10 else 168),fill=255,anchor='mm')
         d.text((W/2,y+142),small,font=ImageFont.truetype('work/sans.ttf',35),fill=255,anchor='mm')
         m=np.asarray(L).astype(np.float32)/255;sh=cv2.resize(cv2.GaussianBlur(cv2.resize(m,(W//4,H//4)),(0,0),7),(W,H))
