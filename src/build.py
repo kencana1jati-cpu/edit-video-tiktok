@@ -277,6 +277,6 @@ def main():
     if vs: fc+=''.join(f'[v{j}]' for j in range(len(vs)))+f'amix={len(vs)}:normalize=0,apad=whole_dur={dur},asplit[vo][sc];[1:a]volume=.55[mu];[mu][sc]sidechaincompress=threshold=.03:ratio=6:attack=30:release=350[d];[d][vo]amix=2:normalize=0,'
     else: fc+='[1:a]'
     fc+=f'loudnorm=I=-14:TP=-1.5:LRA=9,aresample=44100,atrim=0:{dur}[a]'
-    cmd+=['-filter_complex',fc,'-map','0:v','-map','[a]','-c:v','libx264','-crf','19','-preset','medium','-profile:v','high','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','192k','-movflags','+faststart',A.out]
+    cmd+=['-filter_complex',fc,'-map','0:v','-map','[a]','-c:v','libx264','-crf','19','-maxrate','8M','-bufsize','16M','-preset','medium','-profile:v','high','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','192k','-movflags','+faststart',A.out]
     subprocess.run(cmd,check=True)
 if __name__=='__main__': main()
