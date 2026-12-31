@@ -14,3 +14,5 @@ Teks dan potongan setiap babak berada dalam senarai `S` di `src/build.py`.
 
 Versi moody (gelap, sinematik, lo-fi): tambah `GAYA=moody` sebelum arahan `python src/build.py`.
 Hasil: `output/kediaman-pelajar-sejati-moody.mp4`
+
+Gambar Facebook: `python src/gambar.py FOLDER_SDR FOLDER_KERJA` menghasilkan `output/gambar-fb/`.
