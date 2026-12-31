@@ -281,4 +281,4 @@ def main():
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','12','-threads','1',out],stdin=subprocess.PIPE)
     for i in range(a,b):p.stdin.write(frame(i).tobytes())
     p.stdin.close();sys.exit(p.wait())
-main()
+if __name__=="__main__": main()
