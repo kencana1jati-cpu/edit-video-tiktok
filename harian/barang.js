@@ -15,5 +15,5 @@ const label2=(a,b)=>G(a,KI,475,{f:B,z:50,w:440})+G(b,KA,475,{f:N,z:50,w:440});
 const harga=(s,x,a,f=Y)=>G(s,x,985,{a,f,z:84,w:430,r:-3});
 const rm=v=>(v<0?'-':'')+'RM'+Math.abs(Math.round(v)).toLocaleString('en-US');
 // kotak duit berjalan: v0 -> v1 mulai bahagian a
-function kotak(x,v0,v1,a,nama='BAKI',y=1165){const p=ease((t-start(a)-.15)/.8),v=v0+(v1-v0)*p,g=p>0&&p<1&&v0!=v1;return at(x,y,1+(g?.05:0),`<rect x="-215" y="-66" width="430" height="132" rx="22" fill="#fff" ${K}/>`+T(0,-22,30,nama,'#6b6350')+T(0,42,66,rm(v),g||v<0?'#d93a2b':undefined))}
+function kotak(x,v0,v1,a,nama='BAKI',y=1165){const p=ease((t-start(a)-.15)/.8),v=v0+(v1-v0)*p,g=p>0&&p<1&&v0!=v1;return at(x,y,1+(g?.05:0),`<rect x="-215" y="-66" width="430" height="132" rx="22" fill="#fff" ${K}/>`+T(0,-22,30,nama,'#6b6350')+T(0,42,66,rm(v),g&&v1>v0?'#2f9e44':g||v<0?'#d93a2b':undefined))}
 const keluarga=(m,s=.72,x=KA,y=1240)=>org(x-120,y,s,m,'down')+org(x+30,y,s*.94,m,'down',{top:'#d56bb0',tudung:'#d56bb0'})+bayi(x+160,y,s*.62,m=='happy'?'happy':'nangis');

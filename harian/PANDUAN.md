@@ -13,8 +13,11 @@ Format terbukti: dua pihak, kira satu-satu, baki berjalan, pemenang lewat (~70%)
 Ayat: bahasa bersembang, kelakar sikit, [curious]/[chuckles]/[sighs] berpada. Elak KL vs JB (penonton dah bosan).
 Penutup mesti soalan yang mudah dijawab dengan nombor atau pihak, sebab komen masih rendah.
 
+## Kalau kredit ElevenLabs habis
+Hantar teks skrip (nombor dieja) kepada pengguna; mereka jana audio Daud v4/v3 sendiri dan hantar MP3. Simpan sebagai `<slug>/suara.mp3`, kemudian `dengar.py`, `padan.py`, `potong.py`, `render.js`.
+
 ## Topik (ikut susunan)
-1. spm-vs-degree (skrip + lukisan siap, tunggu kredit suara). Caption:
+1. [SIAP, dijadualkan post 2 Jan 2027 8 malam] spm-vs-degree. Caption:
    SPM terus kerja vs sambung degree, umur 30 siapa lagi kaya? 👀 Kiraan contoh, setiap orang berbeza. Gaji pertama kau berapa? 👇 #gaji #spm #degree #ptptn #kalaustudio
 2. Suami seorang kerja vs dua-dua kerja (daripada komen penonton)
 3. Gaji RM3,000 kampung vs RM5,000 KL
